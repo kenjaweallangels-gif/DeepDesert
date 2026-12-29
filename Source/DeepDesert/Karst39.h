@@ -74,6 +74,24 @@ struct System{
   };
   return {mix(&Cell::floor),mix(&Cell::roof),mix(&Cell::room),mix(&Cell::pit)};
  }
+ // The lip is outside the walking envelope. Evaluate a continuous cut
+ // inside that narrow annulus and keep the original edge samples elsewhere.
+ double lipHeight(double x,double y)const{
+  Cell base=read(x,y);
+  double w=Erg::ease(-338.,-235.,base.pit)*(1.-Erg::ease(47.,84.,base.pit));
+  if(w<=0)return base.floor;
+  double h=form(x,y).floor;
+  double ripple=Erg::noise(x*.031+y*.017,y*.021-x*.012);
+  double tooth=Erg::noise(x*.084,y*.057);
+  double cut=Erg::ease(-178.,-21.,base.pit);
+  return base.floor+w*(h-base.floor+cut*(10.*ripple+3.1*tooth));
+ }
+ bool refine(int i,int j)const{
+  int k=at(i,j);
+  float nearEdge=std::min({grid[k].pit,grid[k-1].pit,grid[k-nx].pit,grid[k-nx-1].pit});
+  float farEdge=std::max({grid[k].pit,grid[k-1].pit,grid[k-nx].pit,grid[k-nx-1].pit});
+  return nearEdge<85&&farEdge>-340;
+ }
  bool clear(double x,double y)const{
   Cell c=read(x,y);return c.pit>96&&c.room>147&&c.roof-c.floor>235;
  }

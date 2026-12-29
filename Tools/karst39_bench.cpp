@@ -32,4 +32,22 @@ int main(){
  printf("reachable %.1f m2, nodes %d/%zu, deepest %.2f m, stop %.2f m, lip %.2f m\n",
    walk.size()*.0625,reached,std::size(passages),-low*.01,x*.01,h.read(x,y).pit*.01);
  assert(x<7000&&x>6200&&h.clear(x,y)&&low< -11200&&reached>=23&&walk.size()>30000);
+
+ // Every boundary vertex of a refined cell must sit on its coarse edge.
+ int refined=0;
+ double seam=0;
+ for(int j=2;j<ny-2;j++)for(int i=2;i<nx-2;i++){
+  if(!h.refine(i,j))continue;
+  refined++;
+  for(int v=0;v<=5;v++)for(int u=0;u<=5;u++){
+   double a=west+(i-1)*step+u*5,b=south+(j-1)*step+v*5;
+   double z=h.lipHeight(a,b);
+   assert(std::isfinite(z));
+   if((u==0&&!h.refine(i-1,j))||(u==5&&!h.refine(i+1,j))||
+      (v==0&&!h.refine(i,j-1))||(v==5&&!h.refine(i,j+1))||h.clear(a,b))
+    seam=std::max(seam,std::abs(z-h.read(a,b).floor));
+  }
+ }
+ printf("%d refined cells, seam %.6f cm\n",refined,seam);
+ assert(refined>1000&&seam<1.e-5);
 }

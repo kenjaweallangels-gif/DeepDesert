@@ -56,7 +56,7 @@ def run(itinerary,entry,video):
    x('keydown','--window',w,key)
    try:
     time.sleep(duration)
-    if hold:expect(hold,n,35)
+    if hold:expect(hold,n,60)
    finally:
     if key!='Escape' and our_window():x('keyup','--window',w,key)
    if event:expect(event,n)

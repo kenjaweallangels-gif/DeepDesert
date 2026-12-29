@@ -35,9 +35,40 @@ void ABasinPilot::CutCaves39(){
    tints.Add(FColor(249*v,247*v,255*v));
    return map[k]=verts.Add(V(x,y,z));
   };
+  constexpr int divisions=5;
+  TMap<int32,int32> fine;
+  auto lipVertex=[&](int i,int j){
+   int id=i+j*nx*divisions;
+   if(auto* existing=fine.Find(id))return *existing;
+   constexpr double delta=double(step)/divisions;
+   double x=west+i*delta,y=south+j*delta;
+   double z=KarstGrid39.lipHeight(x,y);
+   double dx=KarstGrid39.lipHeight(x-delta,y)-KarstGrid39.lipHeight(x+delta,y);
+   double dy=KarstGrid39.lipHeight(x,y-delta)-KarstGrid39.lipHeight(x,y+delta);
+   V n=V(dx,dy,2.*delta).GetSafeNormal();
+   double e=KarstGrid39.read(x,y).pit;
+   // Rock layers project laterally from the near-vertical shaft.
+   double band=Erg::noise(.008*x-.002*z,.007*y+.012*z);
+   double patch=Erg::noise(.0013*x+.024*z,.004*y+.02*z);
+   double out=Erg::ease(-275.,-125.,e)*(1.-Erg::ease(-65.,14.,e));
+   double offset=(band*14.+patch*5.2)*out;
+   double depth=Erg::ease(-2800.,-380.,z);
+   double albedo=FMath::Clamp((.84+.102*band+.091*patch)*(.32+.68*depth),.075,1.);
+   int index=verts.Add(V(x+n.X*offset,y+n.Y*offset,z));
+   norm.Add(n);tints.Add(FColor(249*albedo,247*albedo,255*albedo));
+   fine.Add(id,index);
+   return index;
+  };
   for(int j=2;j<ny-1;j++)for(int i=2;i<nx-1;i++){
    int k=j*nx+i;
    if(cells[k].room<=0&&cells[k-nx].room<=0&&cells[k-1].room<=0&&cells[k-1-nx].room<=0)continue;
+   if(!layer&&KarstGrid39.refine(i,j)){
+    for(int u=(i-1)*divisions;u<i*divisions;u++)for(int v=(j-1)*divisions;v<j*divisions;v++){
+     int p=lipVertex(u,v),q=lipVertex(u,v+1),r=lipVertex(u+1,v+1),s=lipVertex(u+1,v);
+     ids.Append({p,q,r,p,r,s});
+    }
+    continue;
+   }
    int a=vertex(k-nx-1),b=vertex(k-1),c=vertex(k),d=vertex(k-nx);
    if(layer)ids.Append({a,c,b,a,d,c});else ids.Append({a,b,c,a,c,d});
   }
@@ -52,9 +83,9 @@ void ABasinPilot::CutCaves39(){
   double x=random.FRandRange(-640,13260),y=random.FRandRange(-4140,3910);
   auto cell=KarstGrid39.read(x,y);
   if(cell.room<60||cell.pit<32)continue;
-  const bool ceiling=n%12==0;
-  if(!ceiling&&cell.room>267&&n%4)continue;
-  double r=ceiling?random.FRandRange(18,70):random.FRandRange(3,cell.room<100?43:13);
+  const bool ceiling=n%12==0&&cell.room>183;
+  if(!ceiling&&cell.room>267&&cell.pit>123&&n%4)continue;
+  double r=ceiling?random.FRandRange(18,70):random.FRandRange(3,cell.room<100?43:cell.pit<88?37:13);
   double h=ceiling?FMath::Min(double(cell.roof-cell.floor-285),r*random.FRandRange(1.3,4.7)):r*.65;
   if(h<1)continue;
   double z=ceiling?cell.roof:cell.floor;
