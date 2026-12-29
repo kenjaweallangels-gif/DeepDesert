@@ -1,0 +1,58 @@
+"""X11 keyboard and frame capture through the real Linux launcher."""
+import os,re,time
+from keys37 import run
+def desert(press,snap,expect,content,report,recording):
+ snap('ridge')
+ press('Tab','GUIDE open=1')
+ snap('guide')
+ press('Tab','GUIDE open=0')
+ for h,name in [('18[.]05','sunset'),('18[.]68','twilight'),(21,'night'),(5,'dawn'),(8,'morning'),(12,'noon'),(16,'afternoon')]:
+  press('F6','SOL39 hour='+str(h))
+  time.sleep(1.2 if recording else .35)
+  snap(name)
+ press('F7','SOL39 rate=2')
+ if recording:
+  # Continuous accelerated sunset from the ridge. No camera cuts.
+  time.sleep(20)
+ press('F7','SOL39 rate=0')
+ snap('paused')
+ press('F7','SOL39 rate=1')
+ if recording:
+  for h in [21,5,8,12,16]:press('F6','SOL39 hour='+str(h))
+ press('End','KARST39 entry')
+ snap('passage')
+ a=len(content())
+ press(25,duration=2.3,hold=r'KARST39 x=[3-9]\d\d[.]')
+ press(15,'KARST39 torch=0')
+ snap('dark')
+ press(15,'KARST39 torch=1')
+ press(25,duration=5.1,hold=r'KARST39 x=1[2-9]\d\d[.]')
+ snap('junction')
+ samples=re.findall(r'KARST39 x=([-.0-9]+) y=([-.0-9]+) height=([-.0-9]+) lip=([-.0-9]+) head=([-.0-9]+)',content()[a:])
+ assert len(samples)>2 and all(abs(float(z)-175)<1 and float(l)>90 and float(h)>55 for x,y,z,l,h in samples)
+ report['underground_m']=round(max(float(q[0]) for q in samples)/100,1)
+ press('End','KARST39 exit')
+ expect('CONTROL .*pos=204550,50000',a)
+ press(26,'CONTROL .*pilot=1')
+ press(65,hold=r'CONTROL .*pilot=1 .*alt=[1-9]\d{3,} ')
+ press(25,duration=1.)
+ snap('flight')
+ press(55,'CONTROL .*pilot=1 .*view=3')
+ snap('inside')
+ press(55,'CONTROL .*pilot=1 .*view=0')
+ press(37,hold=r'CONTROL .*pilot=1 .*alt=0 ')
+ time.sleep(2.4)
+ press(26,'CONTROL .*pilot=0')
+ press(12,'CRESCENT arrival')
+ press(15,'SHELF entry')
+ snap('shelf')
+ press(55,'DRIFT inspect=1')
+ snap('close')
+ press(13,'HALL entry')
+ press('End','KARST39 entry')
+ press('End','KARST39 exit')
+ press(13,'HALL exit')
+ press('Home','SEA39 entry')
+if __name__=='__main__':
+ os.environ['DD_START']='-Dunes39'
+ run(desert,'SEA39 entry','Walk39.mp4')

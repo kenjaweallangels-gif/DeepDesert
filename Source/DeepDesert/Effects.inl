@@ -60,7 +60,7 @@ void ABasinPilot::Mix(double AGL){
  double Rush=.043+.115*DriftSound+.129*CrestSound+.036*Storm+.21*AirDust+.09*Velocity.Size()/8500.;
  V listener=Eye->GetComponentLocation();
  double shelter=Hollow::inside(listener)?Hollow::shade(listener.X)*(1-FMath::SmoothStep(445.,900.,FMath::Abs(listener.Y-Hollow::center(listener.X)))):0;
- Rush*=IsHall?.06:1-.76*shelter;
+ Rush*=Deep39?.045:IsHall?.06:1-.76*shelter;
  double valveTone=IsHall&&(Condensate.gate>0&&Condensate.gate<1)?1.:0.;
  double stream30=IsHall?FMath::Min(1.,Condensate.shock*14.5):0.;
  double room30=IsHall?FMath::Clamp(310./(1.+V::Distance(listener,Gallery30::Origin+V(-142,42,60))),.19,1.):0.;
@@ -186,6 +186,12 @@ void ABasinPilot::Mix(double AGL){
   EchoLine[EchoCursor]=shelter*(Out+.83*tail);
   EchoCursor=(EchoCursor+1)&8191;
   Out+=shelter*tail;
+  if(Deep39&&Echo39.Num()){
+   const double reverb39=.34*Echo39[(EchoIndex39+8192-3271)&8191]+.27*Echo39[(EchoIndex39+8192-7333)&8191];
+   Echo39[EchoIndex39]=FMath::Clamp(Out+reverb39,-.86,.86);
+   EchoIndex39=(EchoIndex39+1)&8191;
+   Out+=reverb39;
+  }
   Value=Muted?0:int16(32767*FMath::Clamp(Out,-.82,.82));
  }
  if(Film){

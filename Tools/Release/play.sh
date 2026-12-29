@@ -11,7 +11,7 @@ if ! flock -n 9;then
  exit 0
 fi
 cd "$game"
-opts=(-windowed "-ResX=${WIDTH:-1600}" "-ResY=${HEIGHT:-900}" -nosplash -NoSteam -NoScreenMessages -Field37 '-ExecCmds=t.MaxFPS 60')
+opts=(-windowed "-ResX=${WIDTH:-1600}" "-ResY=${HEIGHT:-900}" -nosplash -NoSteam -NoScreenMessages "${DD_START:--Dunes39}" '-ExecCmds=t.MaxFPS 60')
 if [[ -s "$base/Field/Light37.bin" ]];then opts+=("-Transfer37=$base/Field/Light37.bin");fi
 LOG="$base/Logs/play-$(date +%Y%m%d-%H%M%S).log"
 if ! ./DeepDesert.sh "${opts[@]}" "-abslog=$LOG" "$@" >>"$LOG.stdout" 2>&1;then

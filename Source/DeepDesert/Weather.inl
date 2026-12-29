@@ -43,16 +43,10 @@ void ABasinPilot::Blow(){
  Haze->SetVolumetricFogScatteringDistribution(.41);
  Haze->SetVolumetricFogExtinctionScale(.66);
  Haze->SetVolumetricFogAlbedo(FColor(247,223,203));
- Haze->SetFogDensity((PassLight?.012:.013+.022*LightBlend)+1.85*AirDust*AirDust);
  Haze->SetSecondFogHeightFalloff(.82);
  Haze->SetSecondFogHeightOffset(950.);
  Haze->SetSecondFogDensity(PassLight?.011:0.);
  Haze->SetDirectionalInscatteringStartDistance(1600.);
- Haze->SetDirectionalInscatteringExponent(5.);
- Haze->SetDirectionalInscatteringColor(PassLight?C(.43,.29,.145):C::Black);
- Haze->SetStartDistance(350-309*local);
- Haze->SetFogInscatteringColor(PassLight?C(.46-.15*local,.37-.19*local,.31-.20*local):C(.48+.19*LightBlend-.18*local,.33+.094*LightBlend-.19*local,.23+.125*LightBlend-.17*local));
- Sun->SetIntensity((5.1-1.6*LightBlend)*(1-.82*AirDust));
  if(!FrontActive){
   if(FrontMesh->GetNumSections())FrontMesh->ClearAllMeshSections();
   if(Streaks->GetNumSections())Streaks->ClearAllMeshSections();

@@ -1,4 +1,5 @@
 #include "Basin.h"
+#include "Summit39.h"
 #include "Async/ParallelFor.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/GameViewportClient.h"
@@ -40,7 +41,12 @@ const Erg::Field& Terrain(){
  static const Erg::Field field=[](){Erg::Field f;f.build(InnerBasin);return f;}();
  return field;
 }
+const Summit39::Summit& HighSand39(){
+ static const Summit39::Summit summit(Terrain());
+ return summit;
+}
 double Sand(double X,double Y){
+ if(X>190000.&&HighSand39().apron.inside(.01*X,.01*Y))return HighSand39().read(.01*X,.01*Y)*100.;
  double h=Shoulder::sample(Terrain(),.01*X,.01*Y)*100.;
  if((Y<-29100&&Y>-36000)||(X<0&&Y>52200&&Y<60400)){
   double dx=X-(X<0?-67200.:51200.),dy=Y>0?Y-56200:Y+32600;
@@ -81,6 +87,7 @@ double Sand(double X,double Y){
 #include "Gallery30.inl"
 #include "Water30.inl"
 #include "Marshal32.inl"
+#include "Caves39.inl"
 #include "SandBed.inl"
 #include "Tailings.inl"
 #include "Weather.inl"
@@ -88,6 +95,8 @@ double Sand(double X,double Y){
 #include "Transect.inl"
 #include "Spall35.inl"
 #include "Relief37.inl"
+#include "Sky39.inl"
+#include "Survey39.inl"
 #include "Window33.inl"
 #include "Shelf34.inl"
 #include "Drift36.inl"
@@ -123,9 +132,9 @@ void ABasinPilot::BuildWorld(){
   return M;
  };
  Sun=Add.operator()<UDirectionalLightComponent>(RootComponent);
- Sun->SetWorldRotation(R(-15,118,0));
+ Sun->SetWorldRotation(R(-36,13,0));
  Sun->SetIntensity(5.1);
- Sun->SetLightColor(C(1,.88,.73));
+ Sun->SetLightColor(C(1,.97,.92));
  Sun->SetAtmosphereSunLight(true);
  Sun->SetDynamicShadowDistanceMovableLight(63000);
  Sun->SetDynamicShadowCascades(4);
@@ -135,10 +144,11 @@ void ABasinPilot::BuildWorld(){
  Haze=Add.operator()<UExponentialHeightFogComponent>(RootComponent);
  Haze->SetFogHeightFalloff(.12);
  Haze->SetStartDistance(350);
- Haze->SetFogInscatteringColor(C(.48,.33,.23));
+ Haze->SetFogInscatteringColor(C(.43,.544,.68));
  SkyFill=Add.operator()<USkyLightComponent>(RootComponent);
  SkyFill->SetIntensity(.47);
  SkyFill->RecaptureSky();
+ #include "Dome39.inl"
  auto* Base=LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
  auto Paint=[&](C Tint){
   auto* M=UMaterialInstanceDynamic::Create(Base,this);
@@ -197,7 +207,7 @@ void ABasinPilot::BuildWorld(){
  }
  #include "Scree.inl"
  Ground->CreateMeshSection(1,P,I,N,{},TArray<FColor>(),{},false);
- Ground->SetMaterial(1,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Stone19.Stone19")));
+ Ground->SetMaterial(1,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Stone19.M39_Stone19")));
  #include "Airframe.inl"
  #include "Cabin.inl"
  #include "Arch.inl"
@@ -229,7 +239,7 @@ void ABasinPilot::BuildWorld(){
  Gravel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  StoneShape=StonePose=P;StoneNormals=N;
  Gravel->CreateMeshSection(0,P,I,N,{},TArray<FColor>(),{},false);
- Gravel->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Stone19.Stone19")));
+ Gravel->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Stone19.M39_Stone19")));
  TrackBed=Add.operator()<UProceduralMeshComponent>(RootComponent);
  TrackBed->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  #include "Mill.inl"
@@ -248,7 +258,15 @@ void ABasinPilot::BeginPlay(){
   FParse::Value(FCommandLine::Get(),TEXT("SampleStride="),PhotoStride37);
   PhotoStride37=FMath::Clamp(PhotoStride37,1,120);
  }
- FParse::Value(FCommandLine::Get(),TEXT("Sun37="),Weather37);
+ SunLock39=FParse::Value(FCommandLine::Get(),TEXT("Sun37="),Weather37)&&
+  (FParse::Param(FCommandLine::Get(),TEXT("DriftFilm"))||FParse::Param(FCommandLine::Get(),TEXT("ShelfFilm"))||
+   FParse::Param(FCommandLine::Get(),TEXT("SpallFilm"))||StartAtShelf37);
+ Atlas39=FParse::Param(FCommandLine::Get(),TEXT("Atlas39"));
+ AtRidge39=FParse::Param(FCommandLine::Get(),TEXT("Dunes39"));
+ if(AtRidge39)Hour39=17.32;
+ float hour39=8.35;
+ if(FParse::Value(FCommandLine::Get(),TEXT("Hour39="),hour39)){Rate39=0;SetHour39(hour39);}
+ if(FParse::Param(FCommandLine::Get(),TEXT("Fast39")))Rate39=2;
  Weather37=FMath::Clamp(Weather37,0,2);
  BuildWorld();
  Transfer37.Empty();
@@ -354,8 +372,17 @@ void ABasinPilot::Tick(float Dt){
    if(Frame<=765)D=1./60;
   }
  }
- auto Key=[&](FKey K){return PC->WasInputKeyJustPressed(K);};
+ auto Key=[&](FKey K){
+  if(Deep39&&(K==EKeys::J||K==EKeys::L||K==EKeys::E||K==EKeys::T||K==EKeys::B||K==EKeys::G||K==EKeys::H))return false;
+  return PC->WasInputKeyJustPressed(K);
+ };
+ if(!Film&&Key(EKeys::F6))SetHour39(Ephemeris39::next(Hour39));
+ if(!Film&&Key(EKeys::F7)){
+  Rate39=(Rate39+1)%3;SunLock39=false;
+  UE_LOG(LogTemp,Display,TEXT("SOL39 rate=%d"),Rate39);
+ }
  if(!Film&&Key(EKeys::F8)){
+  SunLock39=true;
   Weather37=(Weather37+1)%3;
   UE_LOG(LogTemp,Display,TEXT("SUN37 mode=%d"),Weather37);
  }
@@ -386,12 +413,45 @@ void ABasinPilot::Tick(float Dt){
   Pos=V(1370,-1660,0); Craft=V(0,0,172); Velocity=V(0);
   Heading=132; Pitch=0; Ship->SetWorldRotation(R::ZeroRotator); Attack=-1; Travel=0; Dust=false; Flying=false; View=0; Storm=Rotor=Retraction=Emit=0; Clouds.Reset();
  };
+ if(!Film&&!Flying){
+  if(Deep39&&(Key(EKeys::End)||Key(EKeys::Three)||Key(EKeys::Four)||Key(EKeys::Seven)||Key(EKeys::Zero)
+   ||Key(EKeys::Home)||Key(EKeys::F)||Key(EKeys::P)||Key(EKeys::O)||Key(EKeys::Q)||Key(EKeys::X)
+   ||Key(EKeys::U)||Key(EKeys::N)||Key(EKeys::R))){
+   Deep39=false;Tunnels39->SetVisibility(false,true);
+   Pos=Return39;Heading=ReturnYaw39;Pitch=ReturnPitch39;
+   if(ReturnHall39&&Key(EKeys::End)){
+    IsHall=true;WaterHall->SetVisibility(true,true);
+   }else if(ReturnHall39){Pos=Home30;Heading=HomeYaw30;Pitch=HomePitch30;}
+   UE_LOG(LogTemp,Display,TEXT("KARST39 exit"));
+  }else if(Key(EKeys::End)){
+   if(DeskMode||FieldMode)resetWorld();
+   Return39=Pos;ReturnYaw39=Heading;ReturnPitch39=Pitch;ReturnHall39=IsHall;
+   if(IsHall){IsHall=false;WaterHall->SetVisibility(false,true);}
+   StartAtShelf37=AtRidge39=Low36=LiftCamera=Director=false;Station=0;Inspect36=0;
+   CutCaves39();Tunnels39->SetVisibility(true,true);
+   Echo39.Init(0.f,8192);EchoIndex39=0;
+   Deep39=Torch39=true;Pos=Karst39::Origin+V(0,0,175);
+   Pos.Z=FloorAt(Pos)+175;Heading=0;Pitch=-5;Travelled=0;
+   UE_LOG(LogTemp,Display,TEXT("KARST39 entry"));
+  }
+  if(Deep39&&Key(EKeys::Six)){
+   Torch39=!Torch39;
+   UE_LOG(LogTemp,Display,TEXT("KARST39 torch=%d"),int(Torch39));
+  }
+ }
  // Leave the active machinery scenario before switching locations.
  // Otherwise the old walking limits, light and duplicate number keys remain.
  if(!Film&&!Flying&&(DeskMode||FieldMode)&&(
     Key(EKeys::F)||Key(EKeys::P)||Key(EKeys::O)||Key(EKeys::Four)||Key(EKeys::Three)
     ||Key(EKeys::Q)||Key(EKeys::X)||Key(EKeys::U)||Key(EKeys::N)))resetWorld();
- if(!Film&&Key(EKeys::K))Dawn=!Dawn;
+ if(!Film&&Key(EKeys::K)){Dawn=!Dawn;SetHour39(Dawn?5.94:8.35);}
+ if(!Film&&!Flying&&(AtRidge39||Key(EKeys::Home))){
+  resetWorld();AtRidge39=StartAtShelf37=false;
+  Pos=V(204550,50000,0);Pos.Z=FloorAt(Pos)+175;
+  Heading=-9.;Pitch=-4.;Travelled=0;SunLock39=false;
+  Craft=V(203120,49810,0);Craft.Z=FloorAt(Craft)+172;
+  UE_LOG(LogTemp,Display,TEXT("SEA39 entry z=%.2f"),Pos.Z);
+ }
  if(!DeskMode&&!Film&&Attack<0&&Key(EKeys::L)){
   if(LiftTime<0){LiftTime=0;LiftCamera=!Flying;}
   else if(!Flying)LiftCamera=!LiftCamera;
@@ -727,7 +787,7 @@ void ABasinPilot::Tick(float Dt){
   Move=(Time>=8&&Time<31)?F:V::ZeroVector;
   Lift=(Time>=5&&Time<9)?1.:(Time>=31.5&&Time<38)?-1.:0.;
  }
- auto Limit=[](V& P){P.X=FMath::Clamp(P.X,-190000.,190000.); P.Y=FMath::Clamp(P.Y,-190000.,190000.);};
+ auto Limit=[](V& P){P.X=FMath::Clamp(P.X,-100.*Erg::limit39,100.*Erg::limit39); P.Y=FMath::Clamp(P.Y,-100.*Erg::limit39,100.*Erg::limit39);};
  Twister(D);
  V air=WhirlAt(Craft);
  if(Flying){
@@ -774,7 +834,7 @@ void ABasinPilot::Tick(float Dt){
   }else Boom38=1.;
   Eye->SetWorldLocationAndRotation(Camera,(focus38-Camera).Rotation());
  }else{
-  bool hiking=Shelf34::nearby(Pos.X,Pos.Y)||Sill33::nearSite(Pos.X,Pos.Y)||DeskMode||IsHall||Trail::inside(Pos)||Hollow::inside(Pos)||Brink::inside(Pos.X,Pos.Y);
+  bool hiking=Deep39||Shelf34::nearby(Pos.X,Pos.Y)||Sill33::nearSite(Pos.X,Pos.Y)||DeskMode||IsHall||Trail::inside(Pos)||Hollow::inside(Pos)||Brink::inside(Pos.X,Pos.Y);
   double speed=LeewardFilm?162.:DraftFilm?233.:DefileFilm?152.:BrinkFilm?146.:FissureFilm?(Time<29?150.:214.):HollowFilm?178.:(GorgeFilm||WindFilm)?150.:(PC->IsInputKeyDown(EKeys::LeftShift)?(hiking?374.:920.):(hiking?162.:430.));
   if(!Film&&Low36)speed=67.;
   V was=Pos;
@@ -865,7 +925,15 @@ void ABasinPilot::Tick(float Dt){
    if(Travelled>=79.){Travelled-=79.;FootNoise=.54;}
    bob=-1.42*cos(UE_DOUBLE_TWO_PI*Travelled/79.);
   }
-  Pos.Z=FMath::Max(FloorAt(Pos),Shelf.top(Pos.X,Pos.Y));
+  if(Deep39){
+   V local=was-Karst39::Origin;
+   KarstGrid39.move(local.X,local.Y,Pos.X-was.X,Pos.Y-was.Y);
+   Pos=Karst39::Origin+local;
+   Travelled+=V::Dist2D(was,Pos);
+   if(Travelled>=77.){Travelled-=77.;FootNoise=.62;}
+   bob=-1.52*cos(UE_DOUBLE_TWO_PI*Travelled/77.);
+   Pos.Z=FloorAt(Pos);
+  }else Pos.Z=FMath::Max(FloorAt(Pos),Shelf.top(Pos.X,Pos.Y));
   if(!Film&&Blocks35.resting&&Shelf34::contains(Pos.X,Pos.Y))
    Pos.Z+=Blocks35.stepHeight(Outcrop35::local(Pos));
   Pos.Z+=175;
@@ -930,38 +998,8 @@ void ABasinPilot::Tick(float Dt){
  }
  if(guarded)GuardFrames++;
  Storm=FMath::FInterpConstantTo(Storm,Dust?1.:0.,D,.22);
- double previousLight=LightBlend;
- const bool ridgeSun=ErgFilm?Time>=0:ErgLight;
- const bool highSun=DraftFilm||FissureFilm|| (ErgFilm?Time<0:HollowFilm?Time>=0:(!Film&&!Flying&&!Station&&!Director&&!LiftCamera&&!Dawn&&Hollow::inside(Pos)));
- const bool poleSun=LeewardFilm||(!Film&&Dawn&&!Flying&&Hollow::inside(Pos));
- const bool archSun=DefileFilm||(!Film&&!Flying&&Trail::inside(Pos)&&Dawn);
- const V observer=Flying?Craft:Pos;
- const double shelfMix=(ShelfFilm||SpallFilm||DriftFilm)?1.:!Film&&!Dawn?
-  1.-FMath::SmoothStep(0.,900.,FMath::Max(FMath::Abs(observer.X-Shelf34::mx)-1050.,FMath::Abs(observer.Y-Shelf34::my)-420.)):0.;
- const bool footLight=shelfMix>0.;
- const bool lowSun=footLight||WindowFilm||CrescentFilm||(!Film&&!Dawn&&Barchan::inside(observer.X,observer.Y));
- LightBlend=DeskMode?.679:FieldMode?.328:footLight?.302-.048*shelfMix:lowSun?.302:poleSun?.245:archSun?.235:WestLight?.33:PassLight?.28:BrinkLight?.31:ridgeSun?.36:highSun?.29:HollowFilm?(Time<0?.41:.29):(ContactFilm||TailingsFilm)?.41:WindFilm?.38:GorgeFilm?.26:LiftFilm?1.:FMath::FInterpConstantTo(LightBlend,Dawn?1.:0.,D,.36);
- const double solar37=footLight?(Weather37==1?13.5:Weather37==2?44.:26.):-1.;
- if(previousLight!=LightBlend||Angle37!=solar37){
-  Angle37=solar37;
-  SkyFill->SetIntensity(footLight?.61+.31*shelfMix:lowSun?.61:PassLight?.84:.47);
-  Sun->SetShadowSlopeBias(lowSun?1.37f:.79f);
-  Sun->SetWorldRotation(footLight?R(-18.+(18.-solar37)*shelfMix,50.-41.5*shelfMix,0):WindowFilm?R(-22,16,0):DeskMode?R(-13,119,0):FieldMode?R(-27,-36,0):lowSun?R(-18,50,0):poleSun?R(-46,-37,0):archSun?R(-27,-9,0):WestLight?R(-20,49,0):PassLight?R(-33.5,-43,0):BrinkLight?R(-18,-31,0):ridgeSun?R(-17.5,26,0):highSun?Gallery::SunAngle():HollowFilm?(Time<0?R(-24,124,0):R(-49,15,0)):(ContactFilm||TailingsFilm)?R(-24,124,0):WindFilm?R(-21,19,0):GorgeFilm?R(-18,10,0):R(-15+9*LightBlend,118-43*LightBlend,0));
-  Sun->SetIntensity(highSun?3.81:5.1-1.6*LightBlend);
-  double warm37=footLight?(Weather37==1?.084:Weather37==2?-.084:0.)*shelfMix:0.;
-  Sun->SetLightColor(C(1,.88-.20*LightBlend-warm37,.73-.29*LightBlend-1.42*warm37));
-  Haze->SetFogInscatteringColor(C(.48+.19*LightBlend,.33+.094*LightBlend,.23+.125*LightBlend));
- }
+ LightBlend=.13+.87*(1.-Ephemeris39::evaluate(Hour39).day);
  Weather(D);
- if(IsHall!=Dark30){
-  Dark30=IsHall;Sun->SetVisibility(!IsHall);
-  SkyFill->SetIntensity(IsHall?.039:(lowSun?.61:PassLight?.84:.47));
- }
- if(IsHall){
-  SkyFill->SetIntensity(.039);
-  Haze->SetFogDensity(.008);Haze->SetFogInscatteringColor(C(.12,.148,.157));
-  Haze->SetStartDistance(174.);
- }
  StepBrink(D);
  StepApron(D);
  // The caster, cutting bed, support samples and tooth contact damage
@@ -1071,10 +1109,12 @@ void ABasinPilot::Tick(float Dt){
 
  ConsoleStep(D);
  #include "CameraPass.inl"
+ if(Atlas39)Survey39();
  Avalanche31(D);
  UpdateHall(D);
  // Orient particles after the final camera transform, including the director camera.
  Blow();
+ Light39(D);Beam39();
  SandRibbons();
  DustColumn();
  ShowSpoil();

@@ -99,9 +99,9 @@ for(int i=0;i<5600;i++){
  }
 }
 Ground->CreateMeshSection(2,P,I,N,{},TArray<FColor>(),{},false);
-Ground->SetMaterial(2,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Crag26.Crag26")));
+Ground->SetMaterial(2,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crag26.M39_Crag26")));
 PathMesh=Add.operator()<UProceduralMeshComponent>(RootComponent);
-TrailMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Winnow26.Winnow26"));
+TrailMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Winnow26.M39_Winnow26"));
 Sprinkle=Add.operator()<UInstancedStaticMeshComponent>(RootComponent);
 Sprinkle->SetStaticMesh(Box);Sprinkle->SetMaterial(0,Paint(C(.32,.147,.05)));
 Sprinkle->SetCollisionEnabled(ECollisionEnabled::NoCollision);Sprinkle->SetCastShadow(false);
@@ -117,5 +117,5 @@ Streaks->SetCastShadow(false);
 ClearTrail();
 RockPieces=Add.operator()<UProceduralMeshComponent>(RootComponent);
 RockPieces->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-RockPieces->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Crag26.Crag26")));
+RockPieces->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crag26.M39_Crag26")));
 PrepareBlocks();

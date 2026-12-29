@@ -39,7 +39,7 @@ void ABasinPilot::BuildSpall(){
  BlockPoints35.SetNumUninitialized(BlockSource35.Num());BlockUp35.SetNumUninitialized(BlockSource35.Num());
  DrawSpall(true);
  Plate35->CreateMeshSection(0,BlockPoints35,ids,BlockUp35,uv,layer,{}, {},tints,{},false);
- Plate35->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Flake35.Flake35")));
+ Plate35->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Flake35.M39_Flake35")));
  UE_LOG(LogTemp,Display,TEXT("SPALL count=%d vertices=%d faces=%d"),int(Blocks35.bodies.size()),BlockSource35.Num(),ids.Num()/3);
 }
 void ABasinPilot::DrawSpall(bool first){

@@ -34,14 +34,28 @@ void ADesertGuide::DrawHUD(){
   label(38,b+3,23,20,slots[k],selected?C(.018,.021,.022):light);
   label(80,b+2,24,345,names[k],selected?accent:light);
  }
+ const int minute39=int(pilot->Hour39*60.)%1440;
+ slab(484,0,350,253,C(.009,.015,.017,.962));slab(484,0,350,3,accent);
+ label(505,22,17,290,TEXT("ПУСТЫНЯ   /   МЕСТНОЕ ВРЕМЯ"),accent);
+ label(505,50,34,120,pilot->SunLock39?FString(TEXT("Фикс.")):FString::Printf(TEXT("%02d:%02d"),minute39/60,minute39%60),light);
+ label(639,59,19,170,pilot->SunLock39?TEXT("Свет закреплён"):pilot->Rate39==0?TEXT("Пауза"):pilot->Rate39==1?TEXT("Сутки за час"):TEXT("Сутки за 144 с"),muted);
+ label(505,101,21,306,TEXT("F6        Время суток"),light);
+ label(505,136,21,306,TEXT("F7        Скорость времени"),light);
+ label(505,174,21,306,TEXT("Home   Высокие дюны"),pilot->Flying?muted:light);
+ label(505,209,21,306,pilot->Deep39?TEXT("End      Выйти из лабиринта"):TEXT("End      Лабиринт"),pilot->Flying?muted:light);
  slab(24,309,416,1,edge);
- label(24,325,17,395,pilot->Flying?TEXT("В КАБИНЕ"):active<0?TEXT("НА ПОВЕРХНОСТИ"):TEXT("НА ЭТОМ УЧАСТКЕ"),accent);
+ label(24,325,17,395,pilot->Deep39?TEXT("В ЛАБИРИНТЕ"):pilot->Flying?TEXT("В КАБИНЕ"):active<0?TEXT("НА ПОВЕРХНОСТИ"):TEXT("НА ЭТОМ УЧАСТКЕ"),accent);
  int line=0;
  auto hint=[&](const TCHAR* key,const TCHAR* action){
   float b=358+line++*((!pilot->Flying&&active==0&&Shelf34::nearby(pilot->Pos.X,pilot->Pos.Y))?31:36);
   label(24,b,21,103,key,muted);label(133,b,22,308,action,light);
  };
- if(pilot->Flying){
+ if(pilot->Deep39){
+  hint(TEXT("WASD"),TEXT("Идти по тоннелям"));
+  hint(TEXT("Мышь"),TEXT("Направить луч"));
+  hint(TEXT("6"),pilot->Torch39?TEXT("Погасить фонарь"):TEXT("Включить фонарь"));
+  hint(TEXT("End"),TEXT("Вернуться"));
+ }else if(pilot->Flying){
   hint(TEXT("WASD"),TEXT("Движение"));
   hint(TEXT("Пробел"),TEXT("Набрать высоту"));
   hint(TEXT("Лев. Ctrl"),TEXT("Снижение и посадка"));

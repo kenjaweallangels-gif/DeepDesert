@@ -33,7 +33,7 @@ struct Patch {
   int Section=section;
   if(first){
   DuneSheet->CreateMeshSection(Section,verts,tri,norm,{},tints,{},false);
-  DuneSheet->SetMaterial(Section,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Crescent29.Crescent29")));
+  DuneSheet->SetMaterial(Section,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crescent29.M39_Crescent29")));
  }else DuneSheet->UpdateMeshSection(Section,verts,norm,{},tints,{});
 }
 

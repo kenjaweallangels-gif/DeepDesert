@@ -4,7 +4,7 @@ from pathlib import Path
 from survey37 import base,player,stop
 def x(*opts):
  return sp.check_output(['xdotool',*map(str,opts)],text=True).strip()
-def run():
+def run(itinerary,entry,video):
  assert not player()
  before=x('getactivewindow')
  game=(base/'Current/Linux').resolve(strict=True)
@@ -68,7 +68,7 @@ def run():
    time.sleep(.33)
    shutil.copyfile(src,path/(name+'.png'))
    print(name,src.name,flush=True)
-  expect('SHELF entry')
+  expect(entry)
   expect('CONTROL t=2[.]',timeout=40)
   if os.environ.get('DD_CAPTURE')=='1':
    assert our_window()
@@ -79,8 +79,25 @@ def run():
     recorder=sp.Popen(['ffmpeg','-nostdin','-v','warning','-f','x11grab','-draw_mouse','0','-window_id',w,
       '-framerate','30','-video_size',size,'-i',os.environ['DISPLAY'],'-an','-t','165','-c:v','h264_nvenc',
       '-preset','p4','-rc','vbr','-cq','19','-b:v','10M','-pix_fmt','yuv420p','-movflags','+faststart',
-      str(path/'Walk37.mp4')],stdout=sp.DEVNULL,stderr=err,start_new_session=True)
+      str(path/video)],stdout=sp.DEVNULL,stderr=err,start_new_session=True)
    time.sleep(.8)
+  itinerary(press,snap,expect,content,report,recorder is not None)
+  finish_video()
+  press('Escape')
+  assert p.wait(35)==0
+  s=content()
+  assert not any(b in s for b in ['Fatal error:','Ensure condition failed','LogTemp: Error:'])
+  report.update(ok=True,screenshots=len(list(path.glob('*.png'))),
+    max_alt_cm=max(int(k) for k in re.findall('CONTROL .*? alt=(-?\\d+)',s)),elapsed=round(time.monotonic()-start,1))
+  print(report,flush=True)
+ finally:
+  finish_video()
+  stop(p)
+  (path/'controls.json').write_text(json.dumps(report,indent=2)+'\n')
+  if before:
+   try:x('windowactivate',before)
+   except sp.CalledProcessError:pass
+def western(press,snap,expect,content,report,recording):
   snap('shelf')
   for mode in [1,2,0]:
    press('F8','SUN37 mode='+str(mode))
@@ -100,7 +117,7 @@ def run():
   press(10,'CRESCENT gust=1')
   time.sleep(5)
   snap('wind')
-  if recorder:
+  if recording:
    time.sleep(11)
    snap('fallen')
   press(10,'CRESCENT gust=0')
@@ -116,7 +133,7 @@ def run():
   press(65,hold=r'CONTROL .*pilot=1 .*alt=[1-9]\d{3,} ')
   press(55,'CONTROL .*pilot=1 .*view=3')
   press(25,duration=.9)
-  if recorder:time.sleep(2)
+  if recording:time.sleep(2)
   snap('flight')
   press(55)
   press(37,hold=r'SICKLE .*agl=-?0[.]0\d pilot=1')
@@ -132,7 +149,7 @@ def run():
   time.sleep(8)
   press(18,'SURVEY watch=1')
   snap('survey')
-  if recorder:
+  if recording:
    expect(r'FAULT t=.*clock=2[345].*released=[1-9]',timeout=70)
    snap('sink')
    time.sleep(4)
@@ -141,24 +158,11 @@ def run():
   press(15,'DECK close=')
   press(17,'DECK view=1')
   snap('carrier')
-  if recorder:
+  if recording:
    press(15,'DECK close=')
    time.sleep(4)
    snap('lift')
-   finish_video()
   press(27)
-  press('Escape')
-  assert p.wait(35)==0
-  s=content()
-  assert not any(b in s for b in ['Fatal error:','Ensure condition failed','LogTemp: Error:'])
-  report.update(ok=True,screenshots=len(list(path.glob('*.png'))),
-    max_alt_cm=max(int(k) for k in re.findall('CONTROL .*? alt=(-?\\d+)',s)),elapsed=round(time.monotonic()-start,1))
-  print(report,flush=True)
- finally:
-  finish_video()
-  stop(p)
-  (path/'controls.json').write_text(json.dumps(report,indent=2)+'\n')
-  if before:
-   try:x('windowactivate',before)
-   except sp.CalledProcessError:pass
-if __name__=='__main__':run()
+if __name__=='__main__':
+ os.environ['DD_START']='-Field37'
+ run(western,'SHELF entry','Walk37.mp4')

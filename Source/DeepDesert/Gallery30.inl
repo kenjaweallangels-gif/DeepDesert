@@ -60,7 +60,7 @@ void ABasinPilot::BuildGallery(){
  WaterHall=add.operator()<USceneComponent>(RootComponent);
  WaterHall->SetWorldLocation(Gallery30::Origin);
  auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Travertine30.Travertine30"));
- auto* sand=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Crescent29.Crescent29"));
+ auto* sand=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crescent29.M39_Crescent29"));
  auto* metal=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Patina30.Patina30"));
  auto* iron=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Graphite.Graphite"));
  auto* steel=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Titanium.Titanium"));

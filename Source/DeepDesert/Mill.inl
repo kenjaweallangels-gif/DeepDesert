@@ -45,7 +45,7 @@ Shoes=Instance(Box,Alloy); Ribs=Instance(Box,Carbon);
 Grains=Instance(Orb,Brass);
 Bulk=Add.operator()<UProceduralMeshComponent>(Rig);
 Bulk->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-Bulk->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Fan22.Fan22")));
+Bulk->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Fan22.M39_Fan22")));
 Cleats=Instance(Box,Alloy);
 for(int i=0;i<32;i++)Cleats->AddInstance(FTransform::Identity);
 auto* Bolts=Instance(Tire,Alloy);

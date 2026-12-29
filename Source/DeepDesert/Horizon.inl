@@ -1,7 +1,7 @@
 {
  using Highlands::span;using Highlands::step;using Highlands::edge;using Highlands::Field;
  Ranges.build();
- auto* rockMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Scarp23.Scarp23"));
+ auto* rockMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Scarp23.M39_Scarp23"));
  int drawn=0;
  for(int u=0;u<Highlands::N;u+=span)for(int v=0;v<Highlands::N;v+=span){
   P.Reset();N.Reset();I.Reset();TArray<FColor> tint;

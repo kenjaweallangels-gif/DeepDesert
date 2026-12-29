@@ -4,15 +4,23 @@
 #include <vector>
 // Terrain in metres. The centre retains the original 1.5 m stitch points.
 namespace Erg {
-constexpr int Center=720,Size=2*Center+1;
+constexpr int Center=900,Size=2*Center+1;
+constexpr double inner39=2230.,limit39=5450.;
 inline double axis(int k){
  double u=std::abs(k-Center);
  double r=u<=220?u*1.5:u<=420?330+(u-220)*2:u<=600?730+(u-420)*3:1270+(u-600)*8;
+ if(u>720){double d=u-720;r=inner39+8*d+.35*d*d;}
  return k<Center?-r:r;
 }
 inline double grid(double x){
  double r=std::abs(x);
  double u=r<=330?r/1.5:r<=730?220+(r-330)*.5:r<=1270?420+(r-730)/3:600+(r-1270)/8;
+ if(r>inner39){
+  if(r>=axis(Size-1))return x<0?0.:Size-1.;
+  int i=std::min(Center-1,720+int(2*(r-inner39)/(8+std::sqrt(64+1.4*(r-inner39)))));
+  double left=axis(Center+i),right=axis(Center+i+1);
+  u=i+(r-left)/(right-left);
+ }
  return std::clamp(Center+(x<0?-u:u),0.,Size-1.);
 }
 inline double ease(double a,double b,double x){
@@ -38,7 +46,27 @@ inline double profile(double turns,double crest){
  double q=(1-t)/(1-crest);
  return q<.24?q*q*(2.-q/.24)/.24:q;
 }
+// Superposed dune fields. Low-frequency ridges retain a long stoss
+// face and a short slip face, both projected to the local repose angle.
+inline double sea39(double x,double y){
+ double s=.854*x+.520*y,t=-.520*x+.854*y;
+ double arc=noise(s*.00165+3.,t*.0026-.51);
+ double bow=noise(.00053*s-4.9,.00082*t+1.84);
+ double dune=s+105.*arc+197.*bow+66.*std::sin(.003*t+.00091*s);
+ double height=92.+36.*noise(.0013*s+1.,.0018*t+2.3)+23.*bow;
+ double form=profile((dune+87.)/794.,.752);
+ double crest=profile((s+.34*t+109.*arc+140.*bow)/663.,.767);
+ double branch=ease(-.47,.69,noise(.0014*s+7.,.002*t-2.));
+ double front=std::max(form*(1.-.52*branch),crest*(.48+.52*branch));
+ double nested=profile((s+.23*t+41.*arc+12*noise(s*.003,t*.012))/227.,.794);
+ double relief=height*front+18.*bow+15.*nested*(1.-.85*front);
+ return relief-9.+4.*noise(s*.009,t*.014)+2.2*noise(s*.021,t*.025);
+}
 inline double relief(double x,double y){
+ double ext=std::max(std::abs(x),std::abs(y));
+ double range=std::hypot(x,y);
+ double distant=ease(1260.,1800.,range);
+ if(distant>=1.)return sea39(x,y)-ease(11500.,14800.,ext)*520.;
  double s=.92847669*x+.37139068*y, t=-.37139068*x+.92847669*y;
  double longwave=noise(s/406+13.2,t/319+6.6);
  double arc=noise(s/217,t/139+8.1);
@@ -65,8 +93,9 @@ inline double relief(double x,double y){
  }
  double small=profile((s+.16*t+9*branch+6*noise(s/52,t/43+9.))/48.,.762);
  double apron=1.-ease(.52,.98,dune);
- return -12.+high+14*longwave+2.7*arc+(.25+.75*apron)*crescent+
+ double nearField=-12.+high+14*longwave+2.7*arc+(.25+.75*apron)*crescent+
    (1.3+1.1*noise(s/83+1.2,t/64))*small*apron+.61*noise(s/21,t/29)+.17*noise(s/8,t/10);
+ return distant>0?nearField+distant*(sea39(x,y)-nearField):nearField;
 }
 struct Field{
  std::vector<float> z;
@@ -119,6 +148,28 @@ struct Field{
   }
   // Alternate a pair of gradient projections over the actual triangles.
   // Leave the active work strip and the two fine meshes alone.
+  // On the outer belt adjacent edges can have very different lengths.
+  // Limit each component by a paired, mass-preserving transfer before
+  // projecting the two triangular gradients onto the repose cone.
+  for(int pass=0;pass<28;pass++){
+   auto relax=[](float& p,float& q,double span){
+    double d=p-q,lim=span*.378;
+    if(std::abs(d)>lim){
+     double amount=.72*(d-std::copysign(lim,d));
+     p-=float(amount);q+=float(amount);
+    }
+   };
+   for(int j=0;j<Size-1;j++){
+    int i=0;
+    while(i<Size-1){
+     if(std::abs(pos[j])<1020&&std::abs(pos[i])<1020){i=Center+517;continue;}
+     int k=at(i,j);
+     relax(z[k],z[k+1],pos[i+1]-pos[i]);
+     relax(z[k],z[k+Size],pos[j+1]-pos[j]);
+     i++;
+    }
+   }
+  }
   constexpr double repose=.605;
   auto settle=[](float& p,float& q,float& r,double u,double v){
    double gx=(q-p)*u,gy=(r-p)*v,slope=gx*gx+gy*gy;

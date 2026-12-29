@@ -5,6 +5,7 @@
 #include "GameFramework/HUD.h"
 #include "RigDynamics.h"
 #include "Sight38.h"
+#include "Karst39.h"
 #include "Crawler.h"
 #include "Separator.h"
 #include "Brink.h"
@@ -46,6 +47,25 @@ public:
 private:
  friend class ADesertGuide;
  bool HandbookOpen=false;
+ bool Deep39=false,SunLock39=false,Atlas39=false,AtRidge39=false;
+ Karst39::System KarstGrid39;
+ UPROPERTY() TObjectPtr<USceneComponent> Tunnels39;
+ UPROPERTY() TObjectPtr<class USpotLightComponent> Head39;
+ bool Torch39=true,ReturnHall39=false;
+ FVector Return39;
+ double ReturnYaw39=0,ReturnPitch39=0;
+ TArray<float> Echo39;
+ int32 EchoIndex39=0;
+ void CutCaves39();
+ void Beam39();
+ int32 Rate39=1,AtlasTick39=0;
+ double Hour39=8.35;
+ UPROPERTY() TObjectPtr<class UDirectionalLightComponent> Moon39;
+ UPROPERTY() TObjectPtr<class UProceduralMeshComponent> Dome39;
+ UPROPERTY() TObjectPtr<class UMaterialInstanceDynamic> Stars39;
+ void SetHour39(double hour);
+ void Light39(double dt);
+ void Survey39();
  TArray<uint8> Transfer37;
  TArray<float> Contact37;
  bool StartAtShelf37=false,Survey37=false;

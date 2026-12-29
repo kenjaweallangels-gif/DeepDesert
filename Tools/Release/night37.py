@@ -19,14 +19,14 @@ def report(config,events,status):
  records={e['index']:e for e in events}
  count=sum(e['state']=='ok' for e in records.values())
  alerts=sum(e['state']=='error' for e in records.values())
- rows=['# Deep Desert · Проверки '+config['version'],'',
+ rows=['# Deep Desert · Очередь проверок '+config['version'],'',
   f"Обновлено {local(time.time())}. Завершение до {local(config['end'])} по часам ПК.",'',
   f"Успешно {count} из {len(routes)}. Требуют проверки {alerts}. {status}",'',
   'Состояние и число выборок на вершину для последнего расчёта освещения хранится в [Field/bake.json](Field/bake.json).',
   'Игра загружает изменения освещения при запуске. Ручная игра получает приоритет над автоматическими прогонами.','',
   'Камеры проходят заданные маршруты. Проверяются размеры, последовательность, яркость и движение на контрольных кадрах. Для Drift проверяются баланс песка и контакт с осыпью, для Fault проверяется разрушение сборщика. По этим данным нельзя оценить удобство управления или художественное качество.','',
-  '| План | Сцена | Ширина | Солнце | Итог | Кадры | Выборки |',
-  '|---|---|---|---|---|---|---|']
+  '| План | Версия | Сцена | Ширина | Солнце | Итог | Кадры | Выборки |',
+  '|---|---|---|---|---|---|---|---|']
  for i,(name,width,mode) in enumerate(routes):
   event=records.get(i,{})
   tag=event.get('tag','')
@@ -38,7 +38,7 @@ def report(config,events,status):
   shots=sorted((logs/tag).glob('f*.jpg')) if state=='ok' else []
   photos=' '.join(f'[{j+1}](Checks/{tag}/{shot.name})' for j,shot in enumerate(shots[:3]))
   angle=['Основное','Низкое','Высокое'][mode]
-  rows.append(f"| {local(config['slots'][i])} | {name} | {width} | {angle} | {label} | {metrics.get('frames','')} {photos} | {metrics.get('spp','')} |")
+  rows.append(f"| {local(config['slots'][i])} | {event.get('version',config['version'])} | {name} | {width} | {angle} | {label} | {metrics.get('frames','')} {photos} | {metrics.get('spp','')} |")
  publish(base/'RESULTS.md','\n'.join(rows))
 def make_plan(version,start,end):
  if end-start<1200:raise ValueError('Insufficient time for scheduled routes')
@@ -61,7 +61,7 @@ def main():
    publish(plan,json.dumps(cfg,indent=2))
   events=[json.loads(line) for line in journal.read_text().splitlines()] if journal.exists() else []
   def update(state,**kwargs):
-   e=dict(index=i,tag=tag,state=state,at=local(time.time()),**kwargs)
+   e=dict(index=i,tag=tag,version=a.version,state=state,at=local(time.time()),**kwargs)
    with open(journal,'a') as f:f.write(json.dumps(e)+'\n')
    events.append(e)
    print(e,flush=True)

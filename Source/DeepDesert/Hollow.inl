@@ -60,7 +60,7 @@ void ABasinPilot::ShelterFloor(bool first,int x,int y){
   UE_LOG(LogTemp,Display,TEXT("FLOOR restored=%d"),int(FineZ==FineRest));
  }
  first=(x==-2);
- UMaterialInterface* floorMat=first?LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Fan28.Fan28")):nullptr;
+ UMaterialInterface* floorMat=first?LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Fan28.M39_Fan28")):nullptr;
  for(int col=0;col<NX/SX;col++)for(int row=0;row<NY/SY;row++){
   if(x==-3&&(col>=4||row<3||row>4))continue;
   if(x>=0&&(x<col*SX-RefreshRadius||x>(col+1)*SX+RefreshRadius||y<row*SY-RefreshRadius||y>(row+1)*SY+RefreshRadius))continue;

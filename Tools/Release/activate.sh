@@ -18,7 +18,7 @@ cat >"$entry" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Deep Desert — Playtest
-Comment=Запуск у западной скалы. Справка по Tab
+Comment=Запуск на гребне дюны. Справка по Tab
 Exec="$d/Play.sh"
 Path=$d
 Terminal=false

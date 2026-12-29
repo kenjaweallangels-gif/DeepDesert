@@ -2,7 +2,7 @@
  // Split at grid boundaries to cull off-camera terrain. Derivatives sample
  // across adjacent sections and compensate for the changing cell spacing.
  const auto& terrain=Terrain();
- auto* sandMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Dune19.Dune19"));
+ auto* sandMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Dune19.M39_Dune19"));
  constexpr int cells=180;
  static_assert((Erg::Size-1)%cells==0);
  for(int ty=0;ty<Erg::Size-1;ty+=cells)for(int tx=0;tx<Erg::Size-1;tx+=cells){
@@ -17,6 +17,7 @@
    N.Add(V((terrain.value(l,j)-terrain.value(r,j))/(terrain.pos[r]-terrain.pos[l]),
      (terrain.value(i,b)-terrain.value(i,t))/(terrain.pos[t]-terrain.pos[b]),1).GetSafeNormal());
    if(i==tx||j==ty)continue;
+   if(x>680&&x<=713&&y>245&&y<=365)continue;
    if(x>-356&&x<=-228&&y>-400&&y<=-320)continue;
    if(x>Shoulder::left&&x<=Shoulder::right&&y>Shoulder::bottom&&y<=Shoulder::top)continue;
    if(x>-409&&x<=-373&&y>316&&y<=357)continue;
@@ -43,6 +44,7 @@
   patch->CreateMeshSection(0,P,I,N,{},TArray<FColor>(),{},false);
   patch->SetMaterial(0,sandMat);
  }
+ #include "Summit39.inl"
  Crescent.build(terrain);
  BuildWindow();
  BuildShelf();BuildSpall();

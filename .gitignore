@@ -29,3 +29,8 @@ __pycache__/
 *.swp
 *.bak
 *.env
+
+# Selected in-engine frames for the project documentation.
+!/Shots/
+/Shots/*
+!/Shots/*.jpg

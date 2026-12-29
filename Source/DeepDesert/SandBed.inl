@@ -8,6 +8,10 @@ namespace Bed {
 }
 
 double ABasinPilot::FloorAt(V P)const{
+ if(Deep39&&P.Z<-20000&&V::Dist2D(P,Karst39::Origin)<17000){
+  V q=P-Karst39::Origin;
+  return Karst39::Origin.Z+KarstGrid39.read(q.X,q.Y).floor;
+ }
  if(DeskMode&&P.Z>1100&&V::Dist2D(P,Gantry32::Origin)<800)return Gantry32::Origin.Z;
  if(IsHall&&P.Z<-4100&&V::Dist2D(P,Gallery30::Origin)<2900.){
   V q=P-Gallery30::Origin;
@@ -48,7 +52,7 @@ void ABasinPilot::DrawBed(int Tile,bool First){
  }
  if(First){
   TrackBed->CreateMeshSection(Tile,P,I,N,{},Colors,{},false);
-  TrackBed->SetMaterial(Tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Fan22.Fan22")));
+  TrackBed->SetMaterial(Tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Fan22.M39_Fan22")));
  }else TrackBed->UpdateMeshSection(Tile,P,N,{},Colors,{});
 }
 void ABasinPilot::CutSand(double X,bool Reset){

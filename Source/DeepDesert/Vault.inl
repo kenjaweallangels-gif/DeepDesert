@@ -178,7 +178,7 @@ P.Reset();I.Reset();N.Reset();
   tint.Add(FColor(255*s,255*s,255*s));
  }
  Ground->CreateMeshSection(3,P,I,N,{},tint,{},false);
- Ground->SetMaterial(3,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Strata22.Strata22")));
+ Ground->SetMaterial(3,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Strata22.M39_Strata22")));
  // Local diffuse fill on the interior walls near the skylight and entrances.
  for(int x:{-2040,-1250,-210,840,1710,2240}){
   auto* bounce=Add.operator()<UPointLightComponent>(RootComponent);

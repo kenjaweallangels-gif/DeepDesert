@@ -1,0 +1,115 @@
+namespace Karst39 {
+ const V Origin(40500,72400,-36800);
+}
+void ABasinPilot::CutCaves39(){
+ if(Tunnels39)return;
+ using namespace Karst39;
+ auto attach=[&]<typename T>(USceneComponent* parent){
+  auto* p=NewObject<T>(this);p->SetupAttachment(parent);
+  p->SetMobility(EComponentMobility::Movable);p->RegisterComponent();return p;
+ };
+ Tunnels39=attach.operator()<USceneComponent>(RootComponent);
+ Tunnels39->SetWorldLocation(Origin);
+ KarstGrid39.build();
+ auto& cells=KarstGrid39.grid;
+ auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Strata34.M39_Strata34"));
+ auto* lip=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crag26.M39_Crag26"));
+ auto* skin=attach.operator()<UProceduralMeshComponent>(Tunnels39);
+ skin->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+ for(int layer=0;layer<=1;layer++){
+  TArray<V> verts,norm;TArray<FColor> tints;TArray<int32> ids;
+  TArray<int32> map;map.Init(-1,nx*ny);
+  auto height=[&](int k){return double(layer?cells[k].roof:cells[k].floor);};
+  auto vertex=[&](int k){
+   if(map[k]>=0)return map[k];
+   int i=k%nx,j=k/nx;
+   double x=west+i*step,y=south+j*step,z=height(k);
+   V n(height(k-1)-height(k+1),height(k-nx)-height(k+nx),step*2);
+   norm.Add(n.GetSafeNormal()*(layer?-1.:1.));
+   double grain=Erg::noise(.008*x-.002*z,.007*y+.012*z);
+   double joint=Erg::noise(.0013*x+.024*z,.004*y+.02*z);
+   double band=.84+.102*grain+.091*joint;
+   double occlusion=.49+.51*Erg::ease(0.,164.,cells[k].room);
+   double drop=Erg::ease(-2800.,-380.,z);
+   double v=FMath::Clamp(band*occlusion*(.32+.68*drop),.075,1.);
+   tints.Add(FColor(249*v,247*v,255*v));
+   return map[k]=verts.Add(V(x,y,z));
+  };
+  for(int j=2;j<ny-1;j++)for(int i=2;i<nx-1;i++){
+   int k=j*nx+i;
+   if(cells[k].room<=0&&cells[k-nx].room<=0&&cells[k-1].room<=0&&cells[k-1-nx].room<=0)continue;
+   int a=vertex(k-nx-1),b=vertex(k-1),c=vertex(k),d=vertex(k-nx);
+   if(layer)ids.Append({a,c,b,a,d,c});else ids.Append({a,b,c,a,c,d});
+  }
+  skin->CreateMeshSection(layer,verts,ids,norm,{},tints,{},false);
+  skin->SetMaterial(layer,layer?stone:lip);
+ }
+ // Sediment fans, detached flakes and eroded pendants. Keep the principal
+ // footways and headroom free of protrusions.
+ TArray<V> verts,norm;TArray<FColor> tint;TArray<int32> ids;
+ FRandomStream random(390711);
+ for(int n=0;n<31000;n++){
+  double x=random.FRandRange(-640,13260),y=random.FRandRange(-4140,3910);
+  auto cell=KarstGrid39.read(x,y);
+  if(cell.room<60||cell.pit<32)continue;
+  const bool ceiling=n%12==0;
+  if(!ceiling&&cell.room>267&&n%4)continue;
+  double r=ceiling?random.FRandRange(18,70):random.FRandRange(3,cell.room<100?43:13);
+  double h=ceiling?FMath::Min(double(cell.roof-cell.floor-285),r*random.FRandRange(1.3,4.7)):r*.65;
+  if(h<1)continue;
+  double z=ceiling?cell.roof:cell.floor;
+  double sign=ceiling?-1.:1.;
+  double turn=random.FRandRange(-.3,.3);
+  const int count=7;
+  int start=verts.Num();
+  for(int j=0;j<=3;j++)for(int i=0;i<count;i++){
+   double a=i*UE_DOUBLE_TWO_PI/count+turn;
+   double w=r*random.FRandRange(.76,1.18)*(j==3?.025:j==2?.59:1.);
+   double u=j==0?-.63:j==1?.17:j==2?.71:1.;
+   verts.Add(V(x+cos(a)*w+.13*r*u,y+.68*sin(a)*w,z+sign*h*u));
+   norm.Add(V(cos(a),sin(a),sign*(.09+j*.44)).GetSafeNormal());
+   int value=random.RandRange(156,242);tint.Add(FColor(value,value,value));
+   if(j){
+    int l=start+i+j*count,m=start+(i+1)%count+j*count;
+    if(ceiling)ids.Append({l-count,m-count,m,l-count,m,l});
+    else ids.Append({l-count,m,m-count,l-count,l,m});
+   }
+  }
+ }
+ skin->CreateMeshSection(2,verts,ids,norm,{},tint,{},false);skin->SetMaterial(2,stone);
+ auto light=[&](V at,C colour,double power,double radius,bool shadows){
+  auto* p=attach.operator()<UPointLightComponent>(Tunnels39);
+  p->SetRelativeLocation(at);p->SetAttenuationRadius(radius);
+  p->SetLightColor(colour);p->SetSourceRadius(shadows?42.:74.);
+  p->SetCastShadows(shadows);p->SetIntensity(power*2.7);
+ };
+ // Reflected light from upper fissures, fading to blue-black in each shaft.
+ light(V(215,60,395),C(.59,.76,1.),3610,898,false);
+ light(V(1270,-135,338),C(.93,.495,.21),6960,885,true);
+ light(V(3160,-580,1030),C(.42,.691,1.),41900,2240,true);
+ light(V(3350,-666,-897),C(.097,.365,.47),14500,1650,false);
+ light(V(4750,176,112),C(1,.478,.211),6140,885,false);
+ light(V(5400,1810,240),C(.81,.57,.38),4600,844,false);
+ light(V(6860,355,596),C(.48,.62,1.),31600,2350,true);
+ light(V(7710,240,-1720),C(.132,.451,.676),39500,2400,false);
+ light(V(8700,330,-290),C(.98,.46,.165),11600,1190,false);
+ light(V(10170,-1440,-157),C(.25,.57,.72),12000,955,false);
+ light(V(12730,2470,-139),C(.95,.60,.29),12300,1320,true);
+ light(V(7650,-3200,-99),C(.16,.44,.74),8660,994,false);
+ light(V(1540,2130,328),C(.27,.57,1.),7830,1020,false);
+ Head39=attach.operator()<USpotLightComponent>(Tunnels39);
+ Head39->SetInnerConeAngle(14);Head39->SetOuterConeAngle(39);
+ Head39->SetSourceRadius(5.5);Head39->SetCastShadows(true);
+ Head39->SetLightColor(C(.86,.95,1.));Head39->SetAttenuationRadius(2360);
+ Head39->SetIntensity(0);
+ UE_LOG(LogTemp,Display,TEXT("KARST39 grid=%d shards=%d"),int(cells.size()),verts.Num()/28);
+}
+void ABasinPilot::Beam39(){
+ if(!Deep39||!Head39)return;
+ Head39->SetWorldLocationAndRotation(Eye->GetComponentLocation()+Eye->GetRightVector()*21.-V(0,0,16),Eye->GetComponentRotation());
+ Head39->SetIntensity(Torch39?11950.:0.);
+ if(FParse::Param(FCommandLine::Get(),TEXT("ControlLog"))&&int(Time*4)!=int((Time-.025)*4)){
+  V p=Pos-Karst39::Origin;auto cell=KarstGrid39.read(p.X,p.Y);
+  UE_LOG(LogTemp,Display,TEXT("KARST39 x=%.1f y=%.1f height=%.1f lip=%.1f head=%.1f"),p.X,p.Y,p.Z-cell.floor,cell.pit,cell.roof-p.Z);
+ }
+}

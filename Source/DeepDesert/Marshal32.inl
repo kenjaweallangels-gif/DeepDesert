@@ -195,9 +195,6 @@ void ABasinPilot::ConsoleStep(double dt){
  }
  Warning32->SetIntensity(desk.seal?1740*FMath::Square(.5+.5*cos(Time*9.1)):0.);
  // Dust suspends in the wind and decays after the crosswind subsides.
- Haze->SetFogDensity(.018+.072*desk.dust);
- Haze->SetFogInscatteringColor(C(.382,.249,.167));
- Sun->SetIntensity(4.29*(1.-.52*desk.dust));
  if((DispatchFilm||FParse::Param(FCommandLine::Get(),TEXT("ControlLog")))&&int(Time*5)!=int((Time-dt)*5)){
   V p=Gantry32::local(Pos);
   UE_LOG(LogTemp,Display,TEXT("GANTRY t=%.3f lift=%.3f x=%.1f y=%.1f gust=%.3f air=%.3f slant=%.4f seal=%d forced=%d hand=%.6f load=%.5f rope=%.2f altitude=%.3f side=%.3f attached=%d landed=%d released=%d pitch=%.2f yaw=%.2f"),
