@@ -1,0 +1,5 @@
+{
+ "FileVersion":3,"EngineAssociation":"UE_5.8",
+ "Modules":[{"Name":"DeepDesert","Type":"Runtime","LoadingPhase":"Default"}],
+ "Plugins":[{"Name":"ProceduralMeshComponent","Enabled":true}]
+}

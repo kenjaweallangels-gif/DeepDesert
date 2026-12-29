@@ -1,0 +1,21 @@
+from pathlib import Path
+lines=[dict(item.split('=',1) for item in s.split('CONTROL ')[1].split()) for s in Path('worm10.log').read_text(errors='replace').splitlines() if 'CONTROL t=' in s]
+samples=[(float(d['t']),float(d['attack']),int(d['puffs'])) for d in lines]
+assert any(t<4 and a<0 for t,a,n in samples)
+assert any(7<t<13 and a>1 and n>120 for t,a,n in samples)
+assert any(t>38 and a>32 for t,a,n in samples)
+assert all(a<=b for (_,a,_),(_,b,_) in zip(samples,samples[1:]))
+print('Final seconds, attack time, dust count',samples[-1])
+import math
+states=[dict(field.split('=',1) for field in s.split('SUPPORT ')[1].split()) for s in Path('worm10.log').read_text(errors='replace').splitlines() if 'SUPPORT t=' in s]
+telemetry=[tuple(float(s[k]) for k in ('t','pads','z','pitch','roll','visible')) for s in states]
+assert all(all(math.isfinite(x) for x in row) and 0<=row[1]<=10 for row in telemetry)
+assert all(n==10 and z==0 and visible for t,n,z,p,r,visible in telemetry if 0<t<13.9)
+failure=[s for s in telemetry if 14<s[0]<25]
+assert len(failure)>=18
+assert min(s[1] for s in failure)<10
+assert min(s[2] for s in failure)<-2400
+assert max(abs(s[3]) for s in failure)>3
+assert all(not s[-1] for s in telemetry if s[0]>26.5)
+print('time pads z pitch roll visible')
+for row in failure[::2]:print(*row)
