@@ -2,6 +2,20 @@
 
 Проверки в Unreal Engine 5. Камера проходит заданный маршрут. Время подготовки указано по Москве. MP4 · 720p · 30 кадров/с · без звука.
 
+## Бархан
+
+30.12 · 08:30 МСК · v42b · маршрут 02
+
+Распределение тёмных зёрен на поверхности бархана и фактура под следами.
+
+Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
+
+[**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-083000-v42b-02-Crescent-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still3.jpg)
+
+[![Бархан, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still1.jpg)
+
+[![Бархан, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still2.jpg)
+
 ## Западная стена · высокое солнце
 
 30.12 · 08:00 МСК · v42b · маршрут 12
@@ -11,10 +25,6 @@
 Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
 
 [**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-080000-v42b-12-Shelf-sun2/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still3.jpg)
-
-[![Западная стена · высокое солнце, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still1.jpg)
-
-[![Западная стена · высокое солнце, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-080000-v42b-12-Shelf-sun2/still2.jpg)
 
 ## Трещина
 
