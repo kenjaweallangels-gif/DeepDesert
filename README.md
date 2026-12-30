@@ -2,6 +2,20 @@
 
 Проверки в Unreal Engine 5. Камера проходит заданный маршрут. Время подготовки указано по Москве. MP4 · 720p · 30 кадров/с · без звука.
 
+## Камнепад в ущелье
+
+30.12 · 07:09 МСК · v42b · маршрут 11
+
+Камнепад в ущелье. Сравните сколы, отскок и вытянутые следы косых ударов на песке. Масса каждого обломка в 42b зависит от объёма сетки.
+
+Слева и в первом кадре — v42a. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
+
+[**Смотреть видео · 12 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-070929-v42b-11-Clasts-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still3.jpg)
+
+[![Камнепад в ущелье, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still1.jpg)
+
+[![Камнепад в ущелье, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070929-v42b-11-Clasts-sun0/still2.jpg)
+
 ## Ущелье
 
 30.12 · 07:00 МСК · v42a · маршрут 11
@@ -11,10 +25,6 @@
 Слева и в первом кадре — v40b. Справа и во втором кадре — v42a. Камера проходит тот же маршрут.
 
 [**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-070000-v42a-11-Defile-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still3.jpg)
-
-[![Ущелье, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still1.jpg)
-
-[![Ущелье, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-070000-v42a-11-Defile-sun0/still2.jpg)
 
 ## Кромка дюны
 
