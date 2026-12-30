@@ -2,6 +2,20 @@
 
 Проверки в Unreal Engine 5. Камера проходит заданный маршрут. Время подготовки указано по Москве. MP4 · 720p · 30 кадров/с · без звука.
 
+## Камнепад
+
+30.12 · 13:30 МСК · v42b · маршрут 23
+
+Сколы и минеральные прожилки на поверхностях обломков.
+
+Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
+
+[**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-133000-v42b-23-Spall-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still3.jpg)
+
+[![Камнепад, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still1.jpg)
+
+[![Камнепад, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-133000-v42b-23-Spall-sun0/still2.jpg)
+
 ## Отвалы
 
 30.12 · 13:00 МСК · v42b · маршрут 14
@@ -11,10 +25,6 @@
 Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
 
 [**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-130000-v42b-14-Tailings-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still3.jpg)
-
-[![Отвалы, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still1.jpg)
-
-[![Отвалы, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-130000-v42b-14-Tailings-sun0/still2.jpg)
 
 ## Перенос песка · низкое солнце
 
