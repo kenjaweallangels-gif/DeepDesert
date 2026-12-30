@@ -142,6 +142,7 @@ void ABasinPilot::DropBlocks(double dt){
  int left=Trail::NX,right=0,low=Trail::NY,high=0;
  while(BreakCarry+1e-10>=h){
   BreakCarry-=h;BreakClock+=h;
+  const int hitsBefore=RockHits;
   for(Clast& c:ScreeBlocks){
    if(BreakClock<c.release||c.asleep)continue;
    c.pos+=h*c.vel-V(0,0,490.5*h*h);c.vel.Z-=981*h;
@@ -225,7 +226,12 @@ void ABasinPilot::DropBlocks(double dt){
     c.asleep=true;c.vel=V(0);support(c);RockRest++;
    }
   }
+  // An impact can excavate the footing of a neighbour that has already
+  // stopped. Re-seat those blocks before the next collision substep.
+  if(hitsBefore!=RockHits)for(Clast& settled:ScreeBlocks)if(settled.asleep)support(settled);
  }
+ // Also follow footprints or drifting sand during the gaps between groups.
+ for(Clast& settled:ScreeBlocks)if(settled.asleep)support(settled);
  if(left<=right)RebuildTrail(false,left,low,right,high);
  DrawBlocks();
 }
