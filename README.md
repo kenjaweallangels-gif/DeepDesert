@@ -1,0 +1,14 @@
+# Deep Desert · Записи из игры
+
+Проверки в Unreal Engine 5. Камера проходит заданный маршрут. Время подготовки указано по Москве. MP4 · 720p · 30 кадров/с · без звука.
+
+## Посадка
+
+30.12 · 04:59 МСК · v40b · маршрут 07
+
+[**Смотреть видео · 42 с**](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/scene.mp4) · [Кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg) · [Кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still2.jpg) · [Кадр 3](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still3.jpg)
+
+[![Посадка, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg)
+
+[![Посадка, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still2.jpg)
+
