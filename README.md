@@ -6,7 +6,7 @@
 
 30.12 · 04:59 МСК · v40b · маршрут 07
 
-[**Смотреть видео · 42 с**](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/scene.mp4) · [Кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg) · [Кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still2.jpg) · [Кадр 3](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still3.jpg)
+[**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-045956-v40b-07-Contact-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/scene.mp4) · [Кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg) · [Кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still2.jpg) · [Кадр 3](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still3.jpg)
 
 [![Посадка, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-045956-v40b-07-Contact-sun0/still1.jpg)
 
