@@ -1,6 +1,6 @@
 {
  constexpr int tile40=Mesa40::tile;
- auto* stone40=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Scarp23.M39_Scarp23"));
+ auto* stone40=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Strata34.M39_Strata34"));
  int drawn40=0;
  for(const auto& face:Outer40().blocks){
   double step40=face.m.step;

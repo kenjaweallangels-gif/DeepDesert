@@ -40,6 +40,12 @@ def report(config,events,status):
   angle=['Основное','Низкое','Высокое'][mode]
   rows.append(f"| {local(config['slots'][i])} | {event.get('version',config['version'])} | {name} | {width} | {angle} | {label} | {metrics.get('frames','')} {photos} | {metrics.get('spp','')} |")
  publish(base/'RESULTS.md','\n'.join(rows))
+ try:
+  from progress40 import render
+  render(base,config,events,routes)
+ except Exception as exc:
+  # A missing optional report cannot invalidate a completed simulation.
+  print("Progress preview unavailable",repr(exc)[:140],flush=True)
 def make_plan(version,start,end):
  if end-start<1200:raise ValueError('Insufficient time for scheduled routes')
  return dict(version=version,start=start,end=end,slots=[int(start+i*(end-600-start)/(len(routes)-1)) for i in range(len(routes))])

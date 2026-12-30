@@ -21,6 +21,11 @@ void ABasinPilot::Light39(double dt){
  Sun->SetWorldRotation((-ray).Rotation());
  Sun->SetIntensity(s.beam*clear);
  Sun->SetLightColor(C(1.,.972-.303*s.low,.928-.569*s.low));
+ // Preserve short-range shadow resolution at the work sites. Extend
+ // the cascades out to the eastern escarpments as the observer approaches.
+ double far40=Erg::ease(1640.,1980.,Eye->GetComponentLocation().X*.01);
+ Sun->SetDynamicShadowDistanceMovableLight(63000.+far40*302000.);
+ Sun->SetCascadeDistributionExponent(3.2f+.94f*float(far40));
  Sun->SetShadowSlopeBias(ray.Z<.33?1.18:.82);
  Moon39->SetVisibility(!below&&s.moonlight>.001);
  Moon39->SetWorldRotation((-moon).Rotation());

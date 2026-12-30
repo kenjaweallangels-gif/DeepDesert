@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Desert · Ход работы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111719;color:#f6eee0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:28px 4vw 56px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #344044;padding-bottom:18px}strong,small{font-size:13px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:#ffbe7b}small{font-size:11px}
+a{color:#ffd4a5;text-decoration:none}a:hover{text-decoration:underline}nav{justify-content:flex-end;gap:20px;font-size:14px}h1{font-size:clamp(23px,3vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 10px}h2{font-size:21px;margin:12px 0}
+p,footer{margin:4px 0;color:#aab8bc;font-size:14px}.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;margin:22px 0 26px}.stat{padding-left:22px;border-left:1px solid #354044}
+b{font-size:26px;font-variant-numeric:tabular-nums}progress{width:100%;height:6px;appearance:none;border:0;display:block;margin:10px 0 8px}progress::-webkit-progress-bar{background:#374144}progress::-webkit-progress-value{background:#efaf68}
+figure{margin:0 0 18px;position:relative;overflow:hidden;border-radius:7px;isolation:isolate;--pos:40%}img{display:block;width:100%;height:auto}figure img:first-child{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0);z-index:1}
+figure:after{content:'';position:absolute;z-index:2;background:#fff9ed;width:2px;inset:0 auto 0 var(--pos);pointer-events:none}
+input{position:absolute;inset:0;z-index:3;cursor:ew-resize;margin:0;width:100%;height:100%;appearance:none;background:transparent}input::-webkit-slider-thumb{appearance:none;box-shadow:0 2px 6px #0006;width:36px;height:36px;border-radius:50%;border:3px solid white;background:#2228}
+input:focus-visible{outline:2px solid #ffbe7b;outline-offset:-3px}
+mark{position:absolute;top:15px;left:15px;z-index:2;background:#112026cc;color:white;padding:5px 12px;border-radius:4px;font-size:13px}mark:last-of-type{left:auto;right:15px}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}.pics img{border-radius:5px}.pics a:hover{filter:brightness(1.13)}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-bottom:1px solid #303a3e;padding:10px 5px}td:last-child{text-align:right}.ok a{color:#93dbc6}.error{color:#ffa392}.pending{color:#aab8bc}.running{color:#ffbe7b}
+summary{cursor:pointer;padding:12px 0}footer{margin-top:24px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;gap:16px}.stats>div:first-child{grid-column:span 2}.stat{padding:0;border:none}b{font-size:20px}.pics{grid-template-columns:1fr}td:nth-child(4){display:none}td{font-size:12px}nav{gap:14px}}
+</style>
+<main>
+<header><strong>Deep Desert &nbsp; / &nbsp; @@VERSION@@</strong><nav><a @@PLAY@@ href="@@VIDEO@@">Запись игры</a><a href="https://github.com/kenjaweallangels-gif/DeepDesert">GitHub</a><a href="RESULTS.md">Журнал</a></nav></header>
+<h1>Ход проверки игры</h1>
+<p>@@NEXT@@ &nbsp; · &nbsp; До @@UNTIL@@ по времени ПК</p>
+<div class="stats">
+<div><small>Маршруты по расписанию</small><br><b>@@TOTAL@@</b><progress value="@@DONE@@" max="@@COUNT@@"></progress><p>На @@VERSION@@ в этой очереди · @@TESTED@@ &nbsp; / &nbsp; Ошибок · @@BAD@@</p></div>
+<div class="stat"><small>Расчёт освещения</small><br><b>@@LIGHT@@</b><p>Выборок на вершину скалы</p><p>Состояние на @@STAMP@@</p></div>
+<div class="stat"><small>Установлено на ПК</small><br><b>@@VERSION@@</b><p><a href="Versions/@@VERSION@@/passed.txt">Данные проверки кадров</a></p><p>Сводка на @@UPDATED@@</p></div></div>
+<section @@COMPARE@@><div class="row"><h2>Вид с гребня</h2><p>Передвигайте границу для сравнения</p></div>
+<figure><img src="@@BEFORE@@" alt="До обновления"><img src="@@AFTER@@" alt="После обновления">
+<mark>Было · @@PREVIOUS@@</mark><mark>Сейчас · @@VERSION@@</mark><input type="range" min="0" max="100" value="40" aria-label="Граница сравнения" oninput="this.parentNode.style.setProperty('--pos', this.value+'%')"></figure></section>
+<div class="row"><h2>Последний пройденный маршрут</h2><p>@@LATEST@@</p></div><div class="pics">@@GALLERY@@</div>
+<details open><summary>Расписание и результаты</summary><table><tbody>@@ROWS@@</tbody></table></details>
+<footer>Сводка составляется при открытии ярлыка и при смене состояния маршрута. Открытая страница проверяет обновления каждые 30 секунд. Чтобы увидеть свежий расчёт света, откройте ярлык заново. Автоматические проходы проверяют работу сборки. Изменения кода видны в истории GitHub.</footer>
+</main>
+<script>
+const comparison=document.querySelector('input'),end=@@END@@*1000;
+const seen=@@EPOCH@@;
+function check(){
+ if(document.hidden||comparison.matches(":active")) return;
+ const tick=document.createElement('script');
+ tick.src='progress-time.js?check='+Date.now();
+ tick.onload=()=>{
+  tick.remove();
+  if(window.reportTime>seen) location.reload();
+ };
+ tick.onerror=()=>tick.remove();
+ document.head.appendChild(tick);
+}
+if(Date.now()<end){
+ const clock=setInterval(()=>{check();if(Date.now()>end) clearInterval(clock)},30000);
+ document.addEventListener('visibilitychange',check);
+}
+</script>
+</html>

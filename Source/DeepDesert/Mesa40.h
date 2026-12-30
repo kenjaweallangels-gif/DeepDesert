@@ -7,13 +7,14 @@
 // metres. Each surface has the same diagonal as its visible mesh.
 namespace Mesa40 {
 constexpr int N=384,tile=64;
-struct Mass{double x,y,step,width,depth,top,angle,seed;};
+enum class Shape { Table, Fins, Divide, Spur, Saddle };
+struct Mass{double x,y,step,width,depth,top,angle,seed;Shape shape;};
 inline constexpr Mass sites[]={
- {3650,986,2.7,206,251,344,.31,5.6},
- {3470,-662,2.3,154,204,256,-.42,8.7},
- {5040,-194,3.8,245,388,312,.19,2.6},
- {2870,724,1.3,79,71,156,-.46,12.3},
- {4600,2270,3.7,217,314,324,-.56,16.3}
+ {3650,986,2.7,206,251,344,.31,5.6,Shape::Table},
+ {3470,-662,2.3,154,204,256,-.42,8.7,Shape::Fins},
+ {5040,-194,3.8,245,388,312,.19,2.6,Shape::Divide},
+ {2870,724,1.3,79,71,156,-.46,12.3,Shape::Spur},
+ {4600,2270,3.7,217,314,324,-.56,16.3,Shape::Saddle}
 };
 constexpr double buried=-126.;
 inline double surface(const Mass& m,double x,double y){
@@ -41,6 +42,25 @@ inline double surface(const Mass& m,double x,double y){
  double bench=std::min(crest*.56+6.*b,m.top*.28+(d+32.-27*river)*1.46);
  double foot=m.top*.31+d*.64-12.*river+8.*a+3.*b;
  double h=std::max({main,detached,bench,foot});
+ // Vary the profile of the cap and the volume of the talus where the
+ // harder ledge has split. The notches reach across the entire cap.
+ double down=0.;
+ if(m.shape==Shape::Divide){
+  double divide=std::abs(Y+.11+.16*X+.09*a);
+  down=141.*(1.-ease(.026,.38,divide))+83.*ease(.22,.96,Y)+50.*ease(.38,1.,-Y);
+ }else if(m.shape==Shape::Fins){
+  double gaps=std::min(std::abs(Y+.22-.11*X),std::abs(Y-.64-.14*X));
+  down=146.*(1.-ease(.018,.19,gaps))+81.*ease(.0,.8,-Y)+48.*ease(-.12,.41,Y);
+ }else if(m.shape==Shape::Spur){
+  down=85.*ease(-.49,.89,Y+.29*X)+34.*ease(.1,1.,std::abs(X));
+ }else if(m.shape==Shape::Saddle){
+  down=110.*(1.-ease(.05,.71,std::abs(X-.2*Y)));
+ }else{
+  down=80.*ease(.18,.79,-Y+.31*X)+56.*(1.-ease(.012,.153,std::abs(Y+.46-.12*X)));
+ }
+ double toe=std::max(0.,1.-std::abs(d+23.)/125.);
+ double apron=toe*(12.+6.*noise(s*.08,t*.094)+4.3*noise(s*.14,t*.12)+2.4*c);
+ h=std::max(foot+apron,h-down*(.88+.12*b));
  double bed=h+s*.035+t*.018;
  h+=3.8*std::sin(.136*bed+1.34*a)+1.6*std::sin(.311*bed)+1.9*c;
  double limit=std::max(std::abs(u),std::abs(v))/(m.step*N*.5);
