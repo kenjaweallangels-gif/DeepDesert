@@ -2,6 +2,20 @@
 
 Проверки в Unreal Engine 5. Камера проходит заданный маршрут. Время подготовки указано по Москве. MP4 · 720p · 30 кадров/с · без звука.
 
+## Перенос песка · низкое солнце
+
+30.12 · 11:30 МСК · v42b · маршрут 21
+
+Переход между тёмными зёрнами и светлой осыпью у скальных пластов.
+
+Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
+
+[**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-113000-v42b-21-Drift-sun1/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still3.jpg)
+
+[![Перенос песка · низкое солнце, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still1.jpg)
+
+[![Перенос песка · низкое солнце, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-113000-v42b-21-Drift-sun1/still2.jpg)
+
 ## Ветер
 
 30.12 · 11:00 МСК · v42b · маршрут 17
@@ -11,10 +25,6 @@
 Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
 
 [**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-110000-v42b-17-Wind-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still3.jpg)
-
-[![Ветер, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still1.jpg)
-
-[![Ветер, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-110000-v42b-17-Wind-sun0/still2.jpg)
 
 ## Проход между скалами
 
