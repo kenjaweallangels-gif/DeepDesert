@@ -1,5 +1,5 @@
 // Centimetres. Clasts are angular fragments of a tilted weak bed. Geometry
-// and ground contact share the same 23 local samples per fragment.
+// and ground contact share the same refined surface per fragment.
 void ABasinPilot::PrepareBlocks(){
  ScreeBlocks.Reset();JointRng.Reset();
  BreakClock=-1;BreakCarry=RockCompaction=ImpactSound=DeepestDent=0;
@@ -7,6 +7,7 @@ void ABasinPilot::PrepareBlocks(){
  auto rnd=[&](double a,double b){return JointRng.FRandRange(a,b);};
  for(int group=0;group<3;group++)for(int k=0;k<23;k++){
   Clast& c=ScreeBlocks.AddDefaulted_GetRef();
+  c.point.SetNumUninitialized(23);
   double x=5360+group*162+71*sin(k*2.39);
   c.radius=k==0?26.-2*group:k==1?18.:rnd(4.,12.);
   double angle=rnd(-.32,.19);
@@ -27,6 +28,68 @@ void ABasinPilot::PrepareBlocks(){
    }
   }
   c.point[21]=V(0,0,-thick*c.radius);c.point[22]=V(0,0,thick*c.radius);
+  // Keep the 23 initial control points as a coarse hull. Each shared edge
+  // has exactly one child; the two adjacent facets give a bevel direction.
+  for(int j=0;j<7;j++){
+   int m=(j+1)%7;
+   c.faces.Append({FIntVector(m,j,21),FIntVector(j+14,m+14,22)});
+   for(int row:{0,7}){
+    c.faces.Add(FIntVector(j+row,m+row,j+row+7));
+    c.faces.Add(FIntVector(m+row,m+row+7,j+row+7));
+   }
+  }
+  for(int pass=0;pass<(c.radius>=12.?2:1);pass++){
+   TMap<int32,int32> edges;
+   TArray<V> across;
+   TArray<FIntVector> refined;
+   int count=c.point.Num();
+   auto middle=[&](int a,int b,int opposite){
+    int id=FMath::Min(a,b)*count+FMath::Max(a,b);
+    if(auto* index=edges.Find(id)){
+     V midpoint=c.point[*index];
+     const V far=across[*index-count]+c.point[opposite];
+     // Soften the sharpest corners, retaining planar fracture faces.
+     V bevel=.11*(far-2.*midpoint);
+     double erosion=FMath::PerlinNoise3D(midpoint*(3.7/c.radius)+V(k*.71,group,pass));
+     c.point[*index]=midpoint+bevel+(.047/(pass+1))*erosion*midpoint;
+     return *index;
+    }
+    const V centre=(c.point[a]+c.point[b])*.5;
+    int index=c.point.Add(centre);
+    edges.Add(id,index);
+    across.Add(c.point[opposite]);
+    return index;
+   };
+   for(FIntVector f:c.faces){
+    int a=middle(f.X,f.Y,f.Z),b=middle(f.Y,f.Z,f.X),d=middle(f.Z,f.X,f.Y);
+    refined.Append({FIntVector(f.X,a,d),FIntVector(f.Y,b,a),FIntVector(f.Z,d,b),FIntVector(a,b,d)});
+   }
+   c.faces=MoveTemp(refined);
+  }
+  // Integrate the closed mesh in cm³, then recenter the rigid body at its
+  // volume centroid. Impact work uses the resulting mass in kilograms.
+  double volume6=0.;
+  V weighted=V::ZeroVector;
+  c.normal.Init(V::ZeroVector,c.point.Num());
+  for(FIntVector f:c.faces){
+   const V a=c.point[f.X],b=c.point[f.Y],d=c.point[f.Z];
+   V normal=V::CrossProduct(b-a,d-a);
+   double det=a.Dot(normal);
+   volume6+=det;
+   weighted+=(a+b+d)*det;
+   for(int q:{f.X,f.Y,f.Z})c.normal[q]+=normal;
+  }
+  check(volume6>0. && c.faces.Num()==2*c.point.Num()-4);
+  V centre=weighted/(4.*volume6);
+  c.mass=volume6*(2250.e-6/6.);
+  c.pos+=centre;
+  for(V& p:c.point)p-=centre;
+  for(V& n:c.normal)n.Normalize();
+ }
+ if(FParse::Param(FCommandLine::Get(),TEXT("DefileFilm"))){
+  double mass=0.;int samples=0;
+  for(const Clast& c:ScreeBlocks){mass+=c.mass;samples+=c.point.Num();}
+  UE_LOG(LogTemp,Display,TEXT("CLAST42 fragments=%d samples=%d massKg=%.3f"),ScreeBlocks.Num(),samples,mass);
  }
  DrawBlocks();
 }
@@ -34,21 +97,20 @@ void ABasinPilot::PrepareBlocks(){
 void ABasinPilot::DrawBlocks(){
  TArray<V> verts,norm;TArray<FColor> shades;TArray<int32> tri;
  for(const Clast& c:ScreeBlocks){
-  V pts[23];for(int i=0;i<23;i++)pts[i]=c.pos+c.rot.RotateVector(c.point[i]);
-  auto facet=[&](int a,int b,int d){
-   V n=V::CrossProduct(pts[b]-pts[a],pts[d]-pts[a]).GetSafeNormal();
-   int k=verts.Num();
-   tri.Append({k,k+2,k+1});
-   for(int i:{a,b,d}){
-    verts.Add(pts[i]);norm.Add((n+.21*(pts[i]-c.pos).GetSafeNormal()).GetSafeNormal());
-    uint8 tint=uint8(209+35*(pts[i].Z-c.pos.Z)/c.radius);
-    shades.Add(FColor(tint,tint,tint));
+  // Split shading vertices to retain cleavage planes at sharp edges.
+  for(const FIntVector& f:c.faces){
+   const V face=V::CrossProduct(c.point[f.Y]-c.point[f.X],c.point[f.Z]-c.point[f.X]).GetSafeNormal();
+   int base=verts.Num();
+   if(!RockPieces->GetNumSections())tri.Append({base,base+2,base+1});
+   for(int i:{f.X,f.Y,f.Z}){
+    const V q=c.rot.RotateVector(c.point[i]);
+    const double flat=FMath::Clamp(.14+1.6*(1.-face.Dot(c.normal[i])),.14,.72);
+    const V n=((1.-flat)*c.normal[i]+flat*face).GetSafeNormal();
+    verts.Add(c.pos+q);norm.Add(c.rot.RotateVector(n));
+    const double bed=c.point[i].Z+.25*c.point[i].X;
+    const double tone=.81+.118*FMath::Clamp(q.Z/c.radius,-1.,1.)+.047*sin(.7*bed);
+    shades.Add(FColor(255*tone,249*tone,241*tone));
    }
-  };
-  for(int i=0;i<7;i++){
-   int j=(i+1)%7;
-   facet(j,i,21);facet(i+14,j+14,22);
-   for(int m:{0,7}){facet(i+m,j+m,i+m+7);facet(j+m,j+m+7,i+m+7);}
   }
  }
  if(!RockPieces->GetNumSections())RockPieces->CreateMeshSection(0,verts,tri,norm,{},shades,{},false);
@@ -91,7 +153,7 @@ void ABasinPilot::DropBlocks(double dt){
     double dist=between.Size(),reach=.84*(c.radius+other.radius);
     if(dist>=reach||dist<.001)continue;
     V axis=between/dist;
-    double w=other.asleep?1.:1./(1.+pow(c.radius/other.radius,3));
+    double w=other.asleep?1.:other.mass/(c.mass+other.mass);
     c.pos+=axis*((reach-dist)*w);
     other.pos-=axis*((reach-dist)*(1.-w));
     double kick=1.27*FMath::Max(0.,(other.vel-c.vel).Dot(axis));
@@ -114,15 +176,23 @@ void ABasinPilot::DropBlocks(double dt){
     int y=FMath::RoundToInt((touch.Y-Trail::Y)/Trail::Pitch);
     // Effective work of penetration = yield pressure times disturbed volume.
     // Approximate sandstone density 2250 kg/m³, effective resistance 95 kPa.
-    double mass=2250.*2.2*pow(.01*c.radius,3);
+    double mass=c.mass;
     double work=.5*mass*FMath::Square(.01*closing);
     double radius=1.09*c.radius+2.7;
-    double depth=FMath::Min(.49*c.radius,.54*work/95000.*1.e6*3/(UE_DOUBLE_PI*radius*radius));
+    // Denser ground has higher bearing resistance. Stretch the crater along
+    // the sliding direction without changing its nominal area or work.
+    const double resistance=95000.*(1.+.65*Packing[Trail::at(x,y)]);
+    double depth=FMath::Min(.49*c.radius,.54*work/resistance*1.e6*3/(UE_DOUBLE_PI*radius*radius));
+    V slide=c.vel+n*closing;
+    double horizontal=hypot(slide.X,slide.Y);
+    double stretch=sqrt(1.+FMath::Min(1.2,horizontal/closing));
+    const V along=horizontal>.001?V(slide.X,slide.Y,0)/horizontal:V(1,0,0);
     DeepestDent=FMath::Max(DeepestDent,depth);
-    int r=FMath::CeilToInt(1.7*radius/Trail::Pitch)+2;
+    int r=FMath::CeilToInt(1.7*radius*stretch/Trail::Pitch)+2;
     double cut=0,rim=0;
     for(int pass=0;pass<2;pass++)for(int i=x-r;i<=x+r;i++)for(int j=y-r;j<=y+r;j++){
-     double d=hypot(Trail::X+i*Trail::Pitch-touch.X,Trail::Y+j*Trail::Pitch-touch.Y)/radius;
+     const double dx=Trail::X+i*Trail::Pitch-touch.X,dy=Trail::Y+j*Trail::Pitch-touch.Y;
+     double d=hypot((dx*along.X+dy*along.Y)/stretch,(dy*along.X-dx*along.Y)*stretch)/radius;
      int key=Trail::at(i,j);
      double w=exp(-FMath::Square((d-1.11)/.27));
      if(pass==0){

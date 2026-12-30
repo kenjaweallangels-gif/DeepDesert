@@ -22,6 +22,8 @@ def parse(tag):
         raise ValueError('Unexpected report tag')
     date, version, seq, scene, sun = match.groups()
     stamp = dt.datetime.strptime(date, '%Y%m%d-%H%M%S').strftime('%d.%m · %H:%M')
+    if scene=='Clasts' and version=='v42b':
+        return stamp, version, seq, 'Камнепад в ущелье', 12
     title = names[scene]
     if sun != '0' or scene == 'Drift':
         title += ' · ' + angles[int(sun)]
@@ -42,7 +44,8 @@ def markdown(files):
         print(f'## {title}\n\n{stamp} МСК · {version} · маршрут {seq}\n')
         if version.startswith('v42'):
             scene = pattern.fullmatch(tag).group(4)
-            print(f"{edits[scene]}\n\nСлева и в первом кадре — v40b. Справа и во втором кадре — {version}. Камера проходит тот же маршрут.\n")
+            older = 'v42a' if scene=='Clasts' else 'v40b'
+            print(f"{edits[scene]}\n\nСлева и в первом кадре — {older}. Справа и во втором кадре — {version}. Камера проходит тот же маршрут.\n")
         stream = cdn + 'playtest-media/' + tag + '/scene.mp4'
         labels = ('До', 'После', 'Ещё кадр') if version.startswith('v42') else ('Кадр 1', 'Кадр 2', 'Кадр 3')
         photos = ' · '.join(f'[{label}]({url}/still{n}.jpg)' for n,label in enumerate(labels,1))

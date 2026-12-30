@@ -57,6 +57,19 @@ def desert(press,snap,expect,content,report,recording):
  press('End','KARST39 entry')
  press('End','KARST39 exit')
  press(13,'HALL exit')
+ # Physical X11 keycodes for P and I work with either keyboard layout.
+ press(33,'TRAIL entry')
+ a=len(content())
+ press(31,'ROCK release .*pieces=69')
+ snap('rockfall')
+ last=expect(r'ROCK t=.* hits=(\d+) rest=69 compact=([.0-9]+) peak=[.0-9]+ dent=([.0-9]+) cam=[.0-9]+ gap=([.0-9]+)',a,timeout=40)
+ hits,compact,dent,gap=map(float,last.groups())
+ assert hits>=69 and compact>0 and dent>0 and gap<.2
+ report.update(rock_hits=int(hits),compaction_litres=compact,dent_cm=dent)
+ snap('deposits')
+ press(27)
+ press(33,'TRAIL entry')
+ press(31,'ROCK release .*pieces=69')
  press('Home','SEA39 entry')
 if __name__=='__main__':
  os.environ['DD_START']='-Dunes39'

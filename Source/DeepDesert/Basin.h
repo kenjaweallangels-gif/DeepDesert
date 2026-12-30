@@ -445,7 +445,10 @@ private:
  void WatchLift(FVector q);
  UPROPERTY() TObjectPtr<class UProceduralMeshComponent> RockPieces;
  struct Clast {
-  FVector pos,vel,axis,point[23];
+  FVector pos,vel,axis;
+  TArray<FVector> point,normal;
+  TArray<FIntVector> faces;
+  double mass=0.;
   FQuat rot;
   double release,radius,spin;
   int hits=0;

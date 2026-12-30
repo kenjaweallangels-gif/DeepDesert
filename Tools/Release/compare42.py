@@ -84,6 +84,13 @@ def compare(index,old,new,start,finish,target=0):
     first,a=load_run(old,index)
     last,b=load_run(new,index)
     if a['spp']!=b['spp'] or start==finish:raise ValueError('Need two versions under matched lighting')
+    start_frame=0
+    if scene=='Defile' and (start,finish)==('v42a','v42b'):
+        # Frame 360 is the initial detachment. End after the deposits settle.
+        start_frame=360
+        first=first[start_frame:720]
+        last=last[start_frame:720]
+        scene='Clasts'
     source=f'{key(finish)}-{index+1:02d}-{scene}-sun{sun}'
     if any(read(f)['source']==source for f in root.glob('*/report.json')):
         raise ValueError('This change already has a clip')
@@ -96,14 +103,17 @@ def compare(index,old,new,start,finish,target=0):
     region=sorted(delta,reverse=True)
     k=region[min(3,len(region)-1)][2]
     j=next(row[2] for row in region if abs(row[2]-k)>len(last)//3)
+    if scene=='Clasts':
+        k=630-start_frame
+        j=565-start_frame
     for n,p in enumerate((first[k],last[k],last[j]),1):
         shutil.copyfile(p,folder/f'still{n}.jpg')
     files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in folder.iterdir()}
     data,_,records=snapshot()
     if any(r['hashes']['scene.mp4']==files['scene.mp4'] for r in records):raise ValueError('Repeated video')
-    data.update(version=finish,baseline=start,comparison=True,scene=scene,label=names[scene],
+    data.update(version=finish,baseline=start,comparison=True,scene=scene,label='Камнепад в ущелье' if scene=='Clasts' else names[scene],
                 source=source,sequence=index+1,render_samples=b['spp'],frames=len(last),seconds=len(last)//30,
-                size=movie.stat().st_size,hashes=files,paired_frame=k,other_frame=j,
+                size=movie.stat().st_size,hashes=files,paired_frame=k+start_frame,other_frame=j+start_frame,
                 changed_fraction=round(float(np.median([d[0] for d in delta])),4))
     if target:time.sleep(max(0,target-time.time()))
     data['time']=datetime.datetime.now().astimezone().isoformat(timespec='minutes')
