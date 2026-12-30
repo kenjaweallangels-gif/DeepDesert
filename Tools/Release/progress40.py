@@ -54,7 +54,7 @@ def render(base,cfg,events,routes):
  now=local_file('after')
  film=local_file('film')
  generation=time.time_ns()//1000000
- values=dict(EPOCH=generation,END=cfg['end'],VERSION=actual,UNTIL=show(cfg['end']),UPDATED=show(time.time()),NEXT=title,
+ values=dict(REPORTS='' if (base/'Reports/index.html').is_file() else 'hidden',EPOCH=generation,END=cfg['end'],VERSION=actual,UNTIL=show(cfg['end']),UPDATED=show(time.time()),NEXT=title,
     TOTAL=progress,DONE=len(valid),COUNT=len(routes),BAD=bad,TESTED=tested,
     LIGHT=number(light['samples']) if light else '—',STAMP=stamp,LATEST=latest,PREVIOUS=diff.get('previous',''),
     BEFORE=before,AFTER=now,COMPARE='' if now and before else 'hidden',VIDEO=film,PLAY='' if film else 'hidden')
