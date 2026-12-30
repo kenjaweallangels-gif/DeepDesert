@@ -36,7 +36,7 @@ for k in ['Fatal error:','Ensure condition failed','LogTemp: Error:','Failed to 
  assert k not in s,k
 shots=sorted(out.glob('p*.png'))
 events=[int(k) for k in re.findall('ATLAS39 shot=([0-9]+)',s)]
-assert len(shots)==27 and events==list(range(len(shots)))
+assert len(shots) in (27,33) and events==list(range(len(shots)))
 m=[]
 for i,p in enumerate(shots):
  with Image.open(p) as im:

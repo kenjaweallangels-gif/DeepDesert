@@ -10,6 +10,7 @@ double ABasinPilot::WingMargin(int blade,const FTransform& localToWorld)const{
 // Centimetres. Sample the full span at the leading and trailing edges, with
 // a 0.48 m lateral buffer beyond the outer hinge + the longest blade.
 double ABasinPilot::RockEnvelope(V p,double yaw)const{
+ if(p.X>250000.)return 100.*Outer40().envelope(p.X*.01,p.Y*.01,FMath::DegreesToRadians(yaw));
  if(!RockTop33.IsEmpty()&&FMath::Abs(p.X-Sill33::cx)<3800&&FMath::Abs(p.Y-Sill33::cy)<4170){
   V fore=R(0,yaw,0).Vector(),side(-fore.Y,fore.X,0);
   double high=-10000.;

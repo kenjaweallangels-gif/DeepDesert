@@ -21,6 +21,7 @@ double ABasinPilot::FloorAt(V P)const{
   int pad=ShoeBed::which(P.X,P.Y);
   return Crescent.read(P.X,P.Y)+Talus.read(P.X,P.Y)+Shelf.read(P.X,P.Y)+(pad<0?0.:Pads[pad].read(P.X-ShoeBed::centre(pad),P.Y-Barchan::mid));
  }
+ if(P.X>250000.)return FMath::Max(Sand(P.X,P.Y),100.*Outer40().read(P.X*.01,P.Y*.01));
  if(P.SizeSquared2D()>91400.*91400.)return FMath::Max(Sand(P.X,P.Y),100.*Ranges.read(P.X*.01,P.Y*.01));
  if(P.X<-39200&&P.X>-95200&&P.Y>-19000&&P.Y<49000)
   return FMath::Max(Sand(P.X,P.Y),100.*PassRock.read(P.X*.01,P.Y*.01));

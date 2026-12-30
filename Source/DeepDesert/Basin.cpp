@@ -1,5 +1,6 @@
 #include "Basin.h"
 #include "Summit39.h"
+#include "Mesa40.h"
 #include "Async/ParallelFor.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/GameViewportClient.h"
@@ -37,6 +38,10 @@ using C=FLinearColor;
 #include "Erg.h"
 #include "Shoulder.h"
 namespace {
+const Mesa40::Range& Outer40(){
+ static const Mesa40::Range land;
+ return land;
+}
 const Erg::Field& Terrain(){
  static const Erg::Field field=[](){Erg::Field f;f.build(InnerBasin);return f;}();
  return field;
@@ -161,6 +166,7 @@ void ABasinPilot::BuildWorld(){
  #include "BasinTerrain.inl"
  #include "Scarp.inl"
  #include "Horizon.inl"
+ #include "Escarpment40.inl"
  ColumnMesh=Add.operator()<UProceduralMeshComponent>(RootComponent);
  ColumnMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  ColumnMesh->SetCastShadow(false);
@@ -839,6 +845,15 @@ void ABasinPilot::Tick(float Dt){
   if(!Film&&Low36)speed=67.;
   V was=Pos;
   Pos+=Move*D*speed; Limit(Pos);
+  if(was.X>250000.&&V::DistSquared2D(was,Pos)>.0001){
+   auto safe40=[&](V target){
+    return FMath::Abs(FloorAt(target)-FloorAt(was))<=6.+.76*V::Dist2D(was,target);
+   };
+   if(!safe40(Pos)){
+    V alongX(Pos.X,was.Y,was.Z),alongY(was.X,Pos.Y,was.Z);
+    Pos=safe40(alongX)&&Pos.X!=was.X?alongX:safe40(alongY)?alongY:was;
+   }
+  }
   // Project a pedestrian out of the pillar bases, while allowing sliding
   // along either face and travel around the outside of the formation.
   if(Pos.X>3000&&Pos.X<9000&&FMath::Abs(Pos.Y)<2600){

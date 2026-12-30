@@ -60,6 +60,11 @@ inline double sea39(double x,double y){
  double front=std::max(form*(1.-.52*branch),crest*(.48+.52*branch));
  double nested=profile((s+.23*t+41.*arc+12*noise(s*.003,t*.012))/227.,.794);
  double relief=height*front+18.*bow+15.*nested*(1.-.85*front);
+ // Interlocking smaller slip faces break up the distal uniform slopes.
+ double blend40=ease(2200.,2630.,std::hypot(x,y));
+ double wave40=profile((s+.35*t+56.*arc+29.*noise(.003*s,.0046*t))/326.,.815);
+ double shoal40=ease(-.47,.5,noise(.0032*s+1.,.0026*t));
+ relief+=blend40*(.23*height*front+26.*wave40*shoal40*(1.-.84*front));
  return relief-9.+4.*noise(s*.009,t*.014)+2.2*noise(s*.021,t*.025);
 }
 inline double relief(double x,double y){
