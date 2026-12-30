@@ -5,6 +5,7 @@ import html
 import json
 import re
 import sys
+from pathlib import Path
 from report41 import root, read, snapshot
 from progress40 import names, number
 
@@ -58,9 +59,10 @@ def entries():
         if not re.fullmatch(re.escape(raw) + r'[0-9a-f]{40}/' + re.escape(tag), link):
             link = ''
         watch = link.replace(raw, cdn) + '/scene.mp4' if link and path.with_name('stream-ok').is_file() else ''
-        yield dict(tag=tag, time=stamp, scene=title, route=seq, version=version,
+        extra = dt.datetime.fromisoformat(record['time']) >= dt.datetime.fromisoformat(record['until'])
+        yield dict(tag=tag, time=stamp, scene=title, route=seq, version=version, extra=extra,
                    seconds=seconds, url=link, watch=watch, completed=record['completed'],
-                   samples=record['render_samples'], errors=record['errors'])
+                   samples=record['render_samples'], baseline=record.get('baseline',version), errors=record['errors'])
 
 
 def local():
@@ -69,10 +71,11 @@ def local():
     for e in entries():
         tag = e['tag']
         title = html.escape(e['scene'])
+        kind = 'Дополнительная запись' if e['extra'] else 'Маршрут'
         status = f'<a href="{e["url"]}/scene.mp4">Открыть MP4 на GitHub</a>' if e['url'] else 'На этом ПК'
         images = ''.join(f'<a href="{tag}/still{n}.jpg"><img loading="lazy" src="{tag}/still{n}.jpg" alt="{title} · кадр {n}"></a>' for n in range(1, 4))
         cards.append(f"""<article>
-<small>{e['time']} МСК &nbsp; / &nbsp; {e['version']} · маршрут {e['route']}</small>
+<small>{e['time']} МСК &nbsp; / &nbsp; {e['version']} · {kind} {e['route']}</small>
 <h2>{title}</h2>
 <video controls playsinline preload="none" poster="{tag}/still2.jpg" src="{tag}/scene.mp4"></video>
 <div class="frames">{images}</div>

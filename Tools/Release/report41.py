@@ -36,14 +36,24 @@ def snapshot():
  previous=set(last.get('passed',range(1,last.get('completed',0)+1)))
  info.update(passed=[e['index']+1 for e in ok],previous_count=last.get('completed'),previous_light=last.get('lighting'),
    recent=[dict(n=e['index']+1,route=routes[e['index']][0],time=e['at']) for e in ok if e['index']+1 not in previous])
- available=[e for e in ok if e.get('version')==active and not any(r['source']==e['tag'] for r in records)]
+ available=[]
+ for e in ok:
+  i=e['index']
+  scene,_,sun=routes[i]
+  # Once the queue has ended, repeat earlier builds' routes on the installed
+  # copy. Keep the original QA counts and logs separate from these new runs.
+  if e.get('version')!=active and now<cfg['end']:continue
+  tag=f'{active}-{i+1:02d}-{scene}-sun{sun}'
+  if not any(r['source']==tag for r in records):
+   available.append(dict(e,tag=tag))
  return info,available,records
 
 def choose(eligible,records):
- # Keep consecutive clips visually distinct even during matched sun-angle checks.
- seen={record['scene'] for record in records[-2:]}
- for item in reversed(eligible):
-  if routes[item['index']][0] not in seen:return item
+ # Prefer an unseen camera route before showing any lighting comparisons.
+ for previous in (records,records[-2:]):
+  seen={record['scene'] for record in previous}
+  for item in reversed(eligible):
+   if routes[item['index']][0] not in seen:return item
  return eligible[-1]
 
 def package(src,info,item,records,release=0):
@@ -73,7 +83,7 @@ def package(src,info,item,records,release=0):
  latest,_,_=snapshot()
  if latest['version']!=info['version']:raise RuntimeError('Build changed during capture')
  info=latest
- info.update(scene=scene,label=names[scene],source=item['tag'],sequence=item['index']+1,
+ info.update(scene=scene,label=names[scene],baseline=item['version'],source=item['tag'],sequence=item['index']+1,
   render_samples=r['spp'],frames=r['frames'],seconds=len(photos)//30,size=video.stat().st_size,hashes=digests)
  save(folder/'report.json',info)
  print('REPORT',folder,flush=True)
@@ -101,6 +111,7 @@ def main():
    print(json.dumps(dict(**info,available=[e['tag'] for e in eligible]),ensure_ascii=False))
    return
   item=choose(eligible,records)
+  if a.reuse and item['version']!=info['version']:ap.error('Route requires a fresh recording on this build')
   src=logs/key(a.reuse) if a.reuse else logs/('media41-'+str(time.time_ns()))
   if not a.reuse:
    scene,_,sun=routes[item['index']]
