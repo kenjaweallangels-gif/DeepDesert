@@ -114,7 +114,7 @@ for(int i=0;i<1024;i++)Ejecta->AddInstance(FTransform::Identity);
 Ejecta->SetVisibility(false);
 Maw->SetVisibility(false,true);
 Quake=Add.operator()<UProceduralMeshComponent>(RootComponent);
-Quake->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Dune19.M39_Dune19")));
+Quake->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Dune19.M42_Dune19")));
 Ripple(-1,0);
 // Bridge console and overhead warning panel.
 for(int k=-2;k<=2;k++){

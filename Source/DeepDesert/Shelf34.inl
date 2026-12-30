@@ -26,7 +26,7 @@ void ABasinPilot::BuildShelf(){
  }
  ids.SetNumUninitialized(ni);FMemory::Memcpy(ids.GetData(),file.GetData()+20+32*nv,4*ni);
  part->CreateMeshSection(0,verts,ids,norm,{},tints,{},false);
- auto* mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Strata34.M39_Strata34"));
+ auto* mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Strata34.M42_Strata34"));
  part->SetMaterial(0,mat);
  // Each pebble has a closed, chamfered hull. The bottom is embedded;
  // if its support recedes its centre falls, while new deposits can bury it.

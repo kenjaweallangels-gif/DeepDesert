@@ -2,7 +2,7 @@
  // Split at grid boundaries to cull off-camera terrain. Derivatives sample
  // across adjacent sections and compensate for the changing cell spacing.
  const auto& terrain=Terrain();
- auto* sandMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Dune19.M39_Dune19"));
+ auto* sandMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Dune19.M42_Dune19"));
  constexpr int cells=180;
  static_assert((Erg::Size-1)%cells==0);
  for(int ty=0;ty<Erg::Size-1;ty+=cells)for(int tx=0;tx<Erg::Size-1;tx+=cells){

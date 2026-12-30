@@ -213,7 +213,7 @@ void ABasinPilot::BuildWorld(){
  }
  #include "Scree.inl"
  Ground->CreateMeshSection(1,P,I,N,{},TArray<FColor>(),{},false);
- Ground->SetMaterial(1,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Stone19.M39_Stone19")));
+ Ground->SetMaterial(1,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Stone19.M42_Stone19")));
  #include "Airframe.inl"
  #include "Cabin.inl"
  #include "Arch.inl"
@@ -245,7 +245,7 @@ void ABasinPilot::BuildWorld(){
  Gravel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  StoneShape=StonePose=P;StoneNormals=N;
  Gravel->CreateMeshSection(0,P,I,N,{},TArray<FColor>(),{},false);
- Gravel->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Stone19.M39_Stone19")));
+ Gravel->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Stone19.M42_Stone19")));
  TrackBed=Add.operator()<UProceduralMeshComponent>(RootComponent);
  TrackBed->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  #include "Mill.inl"

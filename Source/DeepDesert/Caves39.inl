@@ -12,8 +12,8 @@ void ABasinPilot::CutCaves39(){
  Tunnels39->SetWorldLocation(Origin);
  KarstGrid39.build();
  auto& cells=KarstGrid39.grid;
- auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Strata34.M39_Strata34"));
- auto* lip=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crag26.M39_Crag26"));
+ auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Strata34.M42_Strata34"));
+ auto* lip=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Crag26.M42_Crag26"));
  auto* skin=attach.operator()<UProceduralMeshComponent>(Tunnels39);
  skin->SetCollisionEnabled(ECollisionEnabled::NoCollision);
  for(int layer=0;layer<=1;layer++){
@@ -28,7 +28,9 @@ void ABasinPilot::CutCaves39(){
    norm.Add(n.GetSafeNormal()*(layer?-1.:1.));
    double grain=Erg::noise(.008*x-.002*z,.007*y+.012*z);
    double joint=Erg::noise(.0013*x+.024*z,.004*y+.02*z);
-   double band=.84+.102*grain+.091*joint;
+   double bed=Erg::noise(.0081*x-.005*y,.042*z+.003*x);
+   double film=Erg::ease(-.3,.77,Erg::noise(.005*x+.002*z,.007*y));
+   double band=.827+.093*grain+.13*joint+.084*bed-.09*film;
    double occlusion=.49+.51*Erg::ease(0.,164.,cells[k].room);
    double drop=Erg::ease(-2800.,-380.,z);
    double v=FMath::Clamp(band*occlusion*(.32+.68*drop),.075,1.);
@@ -91,15 +93,18 @@ void ABasinPilot::CutCaves39(){
   double z=ceiling?cell.roof:cell.floor;
   double sign=ceiling?-1.:1.;
   double turn=random.FRandRange(-.3,.3);
-  const int count=7;
+  const int count=r>22?14:9;
+  const double width=.71+.19*sin(x*.13+y*.22);
+  const double seed=sin(x*.26-y*.073);
   int start=verts.Num();
   for(int j=0;j<=3;j++)for(int i=0;i<count;i++){
    double a=i*UE_DOUBLE_TWO_PI/count+turn;
-   double w=r*random.FRandRange(.76,1.18)*(j==3?.025:j==2?.59:1.);
+   double facet=.16*sin(3.*a+seed)+.08*cos(4.*a+turn)-.11*sin(2.*a);
+   double w=r*(1.+facet)*random.FRandRange(.90,1.07)*(j==3?.024:j==2?.54+.19*seed:1.);
    double u=j==0?-.63:j==1?.17:j==2?.71:1.;
-   verts.Add(V(x+cos(a)*w+.13*r*u,y+.68*sin(a)*w,z+sign*h*u));
+   verts.Add(V(x+cos(a)*w+.13*r*u,y+width*sin(a)*w,z+sign*(h*u+.16*seed*w*cos(a)-.11*w*sin(a))));
    norm.Add(V(cos(a),sin(a),sign*(.09+j*.44)).GetSafeNormal());
-   int value=random.RandRange(156,242);tint.Add(FColor(value,value,value));
+   int value=FMath::Clamp(int(183+21*seed+11*j+7*facet),95,235);tint.Add(FColor(value+7,value,value-8));
    if(j){
     int l=start+i+j*count,m=start+(i+1)%count+j*count;
     if(ceiling)ids.Append({l-count,m-count,m,l-count,m,l});
@@ -133,7 +138,7 @@ void ABasinPilot::CutCaves39(){
  Head39->SetSourceRadius(5.5);Head39->SetCastShadows(true);
  Head39->SetLightColor(C(.86,.95,1.));Head39->SetAttenuationRadius(2360);
  Head39->SetIntensity(0);
- UE_LOG(LogTemp,Display,TEXT("KARST39 grid=%d shards=%d"),int(cells.size()),verts.Num()/28);
+ UE_LOG(LogTemp,Display,TEXT("KARST39 grid=%d fragmentVertices=%d"),int(cells.size()),verts.Num());
 }
 void ABasinPilot::Beam39(){
  if(!Deep39||!Head39)return;

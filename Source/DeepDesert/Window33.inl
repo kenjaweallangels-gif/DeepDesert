@@ -19,7 +19,7 @@ void ABasinPilot::BuildWindow(){
   return p;
  };
  auto* mass=component();
- auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Alcove33.M39_Alcove33"));
+ auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Alcove33.M42_Alcove33"));
  TArray<V> verts,norm;TArray<FColor> tints;TArray<int32> ids;
  const int nv=int(head[1]),ni=int(head[2]);
  verts.Reserve(nv);norm.Reserve(nv);tints.Reserve(nv);
@@ -174,7 +174,7 @@ void ABasinPilot::WindowSkin(bool first,bool west){
    if(!cut[k])ids.Append({k-nx-1,k-1,k,k-nx-1,k,k-nx});
   }
   bed.topology=false;
-  DuneSheet->CreateMeshSection(section,verts,ids,norm,{},tints,{},false);if(first)DuneSheet->SetMaterial(section,west?LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Windbed36.M39_Windbed36")):DuneSheet->GetMaterial(0));
+  DuneSheet->CreateMeshSection(section,verts,ids,norm,{},tints,{},false);if(first)DuneSheet->SetMaterial(section,west?LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Windbed36.M42_Windbed36")):DuneSheet->GetMaterial(0));
  }else DuneSheet->UpdateMeshSection(section,verts,norm,{},tints,{});
  bed.dirty=false;
 }

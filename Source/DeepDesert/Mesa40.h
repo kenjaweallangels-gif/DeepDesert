@@ -1,4 +1,5 @@
 #pragma once
+#include "Weathering42.h"
 #include "Erg.h"
 #include <array>
 #include <vector>
@@ -63,6 +64,7 @@ inline double surface(const Mass& m,double x,double y){
  h=std::max(foot+apron,h-down*(.88+.12*b));
  double bed=h+s*.035+t*.018;
  h+=3.8*std::sin(.136*bed+1.34*a)+1.6*std::sin(.311*bed)+1.9*c;
+ h+=Weathering42::bench(s,t,h,m.seed);
  double limit=std::max(std::abs(u),std::abs(v))/(m.step*N*.5);
  return buried+(std::max(buried,h)-buried)*(1.-ease(.78,.97,limit));
 }

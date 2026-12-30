@@ -1,4 +1,5 @@
 #pragma once
+#include "Weathering42.h"
 #include "Erg.h"
 #include <array>
 
@@ -53,13 +54,12 @@ struct Summit{
    auto row=[&](int k){return spline(apron.value(i-1,k),apron.value(i,k),apron.value(i+1,k),apron.value(i+2,k),u-i);};
    double h=spline(row(j-1),row(j),row(j+1),row(j+2),v-j);
    double s=.854*x+.52*y,t=.854*y-.52*x;
-   double curve=noise(.38*s,.49*t);
-   double a=17.1*s+2.47*t+3.7*curve+.87*noise(s*.76,t*1.1);
-   double b=21.5*s-1.6*t+2.66*noise(s*.36,t*.39);
-   double cross=Erg::ease(-.62,.76,noise(.61*s,.37*t));
-   double shape=(1.-cross)*(sin(a)+.21*sin(2*a-.7))+cross*sin(b);
-   double loose=Erg::ease(-.83,.56,noise(.35*s,.43*t));
-   return h+.0056*loose*shape+.003*noise(.51*s,t*1.68);
+   double grade=(row(j+1)-row(j-1))*.52+(apron.read(x+.5,y)-apron.read(x-.5,y))*.854;
+   // Loose sand avalanches on the steep lee face. Preserve the angle of
+   // repose there instead of embossing it with the windward ripple field.
+   double sheltered=Erg::ease(.055,.36,-grade);
+   double slope=hypot(row(j+1)-row(j-1),apron.read(x+.5,y)-apron.read(x-.5,y));
+   return h+(1.-Erg::ease(.22,.40,slope))*Weathering42::wind(s,t,sheltered);
   },2.);
  }
  double read(double x,double y)const{return ridge.inside(x,y)?ridge.read(x,y):apron.read(x,y);}

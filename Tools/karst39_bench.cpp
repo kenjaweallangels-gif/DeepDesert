@@ -30,8 +30,8 @@ int main(){
  double x=5780,y=0;
  assert(h.clear(x,y));h.move(x,y,4800,0);
  printf("reachable %.1f m2, nodes %d/%zu, deepest %.2f m, stop %.2f m, lip %.2f m\n",
-   walk.size()*.0625,reached,std::size(passages),-low*.01,x*.01,h.read(x,y).pit*.01);
- assert(x<7000&&x>6200&&h.clear(x,y)&&low< -11200&&reached>=23&&walk.size()>30000);
+   walk.size()*step*step*.0001,reached,std::size(passages),-low*.01,x*.01,h.read(x,y).pit*.01);
+ assert(x<7000&&x>6200&&h.clear(x,y)&&low< -11200&&reached>=23&&walk.size()*step*step>18750000);
 
  // Every boundary vertex of a refined cell must sit on its coarse edge.
  int refined=0;
@@ -40,7 +40,7 @@ int main(){
   if(!h.refine(i,j))continue;
   refined++;
   for(int v=0;v<=5;v++)for(int u=0;u<=5;u++){
-   double a=west+(i-1)*step+u*5,b=south+(j-1)*step+v*5;
+   double a=west+(i-1)*step+u*step/5,b=south+(j-1)*step+v*step/5;
    double z=h.lipHeight(a,b);
    assert(std::isfinite(z));
    if((u==0&&!h.refine(i-1,j))||(u==5&&!h.refine(i+1,j))||

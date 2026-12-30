@@ -5,13 +5,13 @@ void ABasinPilot::FieldReset(){
  SurveyDesk->SetVisibility(false,true);Slides31.Reset();SpraySeed31.Reset();
  if(SlideVeil->GetNumSections())SlideVeil->ClearAllMeshSections();
  SlideGain=Alert31=0;FieldMode=FieldView=false;
- for(int tile=0;tile<Quake->GetNumSections();tile++)Quake->SetMaterial(tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Dune19.M39_Dune19")));
+ for(int tile=0;tile<Quake->GetNumSections();tile++)Quake->SetMaterial(tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Dune19.M42_Dune19")));
 }
 void ABasinPilot::AtSurvey(){
  FieldReset();
  FieldMode=true;LastSlideFrame=-1;FailureDebt=0;
  FaultLayer.setup([&](double x,double y){return .01*Sand(x*100,y*100);});
- for(int tile=0;tile<Quake->GetNumSections();tile++)Quake->SetMaterial(tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Sediment19.M39_Sediment19")));
+ for(int tile=0;tile<Quake->GetNumSections();tile++)Quake->SetMaterial(tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Sediment19.M42_Sediment19")));
  SurveyDesk->SetVisibility(true,true);
  for(auto& p:Sensors31)p->SetVisibility(true,true);
  // Frame the actual recorder from eye level on the sloping lee side.

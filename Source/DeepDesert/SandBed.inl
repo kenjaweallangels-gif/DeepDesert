@@ -53,7 +53,7 @@ void ABasinPilot::DrawBed(int Tile,bool First){
  }
  if(First){
   TrackBed->CreateMeshSection(Tile,P,I,N,{},Colors,{},false);
-  TrackBed->SetMaterial(Tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Fan22.M39_Fan22")));
+  TrackBed->SetMaterial(Tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Fan22.M42_Fan22")));
  }else TrackBed->UpdateMeshSection(Tile,P,N,{},Colors,{});
 }
 void ABasinPilot::CutSand(double X,bool Reset){

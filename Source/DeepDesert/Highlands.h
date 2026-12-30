@@ -1,4 +1,5 @@
 #pragma once
+#include "Weathering42.h"
 #include "Erg.h"
 #include <algorithm>
 #include <cmath>
@@ -34,6 +35,7 @@ inline double level(double x,double y){
  double h=std::max({lower,upper,outer})-ravine*(3.+.15*height);
  h+=6*noise(s/24,t/25)+2.5*noise(x/9,y/11);
  h+=3.4*sin(.17*(h+.079*x+.024*y))+.93*noise(x/6,y/6);
+ h+=Weathering42::bench(s,t,h,3.8);
  double gate=ease(914.,1040.,r)*ease(1876.,1701.,r);
  return -56.+gate*(std::max(h,-56.)+56.);
 }

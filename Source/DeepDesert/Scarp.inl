@@ -3,7 +3,7 @@
  // horizon at three distances, including across tile boundaries.
  PassRock.build();
  using namespace Ravine;
- auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Scarp23.M39_Scarp23"));
+ auto* stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Scarp23.M42_Scarp23"));
  constexpr int span=50;
  int rockTiles=0;
  for(int u=0;u<nx;u+=span)for(int v=0;v<ny;v+=span){

@@ -92,6 +92,30 @@ for(int i=0;i<5600;i++){
   bot[j]=center+d-V(0,0,radius*.34);
   top[j]=center+d*Chips.FRandRange(.41,.89)+V(0,0,h-.19*d.X+.12*d.Y);
  }
+ // Fracture large clasts on intersecting planes. Preserve the seed stream
+ // and foot locations of smaller fragments when changing the mesh density.
+ if(radius>4.5){
+  const int samples=radius>17.?32:16;
+  const double spin=sin(rot),yaw=cos(rot),seed=sin(.31*x-.872*y);
+  const double width=.61+.17*seed;
+  grid(samples/2,samples,[&](double f,double angle){
+   double elevation=(f-.5)*3.1414;
+   V dir(cos(elevation)*cos(angle),cos(elevation)*sin(angle),sin(elevation));
+   auto quart=[](double t){return t*t*t*t;};
+   double box=pow(quart(dir.X)+quart(dir.Y)+quart(dir.Z),.25);
+   double cut=FMath::Max(.96*dir.X+.61*dir.Y+.52*dir.Z,-.65*dir.X-.84*dir.Y+.45*dir.Z);
+   double curved=.31+.23*seed;
+   double d=FMath::Max(box*(1.-curved)+curved,cut+.13*seed);
+   V q=dir/d;
+   double pit=FMath::PerlinNoise3D(q*2.7+V(seed,8.7,rot));
+   double grain=FMath::PerlinNoise3D(q*5.19+V(rot,seed,2.4));
+   double split=FMath::Abs(q.Z+.33*q.X+.17*q.Y-.36*seed+.24*pit);
+   q*=1.+.21*pit+.083*grain-.097*(1.-FMath::SmoothStep(.019,.142,split));
+   return center+V(radius*(yaw*q.X-spin*q.Y*width),radius*(spin*q.X+yaw*q.Y*width),
+                   h*(q.Z+.18*q.Y-.22*seed*q.X));
+  });
+  continue;
+ }
  for(int j=0;j<7;j++){
   int k=(j+1)%7;
   Face(bot[j],bot[k],top[k]);Face(bot[j],top[k],top[j]);
@@ -99,9 +123,9 @@ for(int i=0;i<5600;i++){
  }
 }
 Ground->CreateMeshSection(2,P,I,N,{},TArray<FColor>(),{},false);
-Ground->SetMaterial(2,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crag26.M39_Crag26")));
+Ground->SetMaterial(2,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Crag26.M42_Crag26")));
 PathMesh=Add.operator()<UProceduralMeshComponent>(RootComponent);
-TrailMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Winnow26.M39_Winnow26"));
+TrailMat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Winnow26.M42_Winnow26"));
 Sprinkle=Add.operator()<UInstancedStaticMeshComponent>(RootComponent);
 Sprinkle->SetStaticMesh(Box);Sprinkle->SetMaterial(0,Paint(C(.32,.147,.05)));
 Sprinkle->SetCollisionEnabled(ECollisionEnabled::NoCollision);Sprinkle->SetCastShadow(false);
@@ -117,5 +141,5 @@ Streaks->SetCastShadow(false);
 ClearTrail();
 RockPieces=Add.operator()<UProceduralMeshComponent>(RootComponent);
 RockPieces->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-RockPieces->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Crag26.M39_Crag26")));
+RockPieces->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Crag26.M42_Crag26")));
 PrepareBlocks();

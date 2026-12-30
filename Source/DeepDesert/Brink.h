@@ -1,4 +1,5 @@
 #pragma once
+#include "Weathering42.h"
 #include "Saltation.h"
 #include <vector>
 #include <cmath>
@@ -25,13 +26,13 @@ struct Surface {
    double a=(i-400)*.025,b=(j-240)*.025;
    double taper=Drift::smooth((10-std::abs(a))/1.75)*Drift::smooth((6-std::abs(b))/1.25);
    double bend=.66*std::sin(1.7*b+.57*a)+.52*std::sin(3.43*b+.6*std::cos(a*1.72));
-   double phi=21.4*a+5.73*b+2.6*bend+1.6*std::sin(a*1.96-b*.86);
-   double sand=(.67+.26*std::sin(a*1.24+b*2.7))*(std::sin(phi)+.26*std::sin(2*phi-.57))+
-    .39*std::sin(27.*a+1.66*b-2*bend)+1.15*std::sin(5.1*a+2.4*b+bend);
+   double u=.966*a+.259*b,v=.966*b-.259*a;
+   double sand=100.*Weathering42::wind(u,v,0.)+.91*Erg::noise(u*.67,v*1.76);
    double shadow=Drift::smooth((a-.084*b+.43)*1.46);
-   double slip=.47*std::sin(12*b+1.12*std::sin(2*a+3*b))+.32*std::sin(17*b-.92*a);
+   double slip=.48*Erg::noise(.81*a,4.7*b+.46*bend)+.17*Erg::noise(1.65*a,12.3*b);
+   slip-=.86*Drift::smooth((Erg::noise(.73*a,b*2.17)-.24)*2.1);
    double lip=3.1*std::exp(-std::pow((a-.063*b+.11*bend)/.36,2));
-   rest[index(i,j)]=sample(x(i),y(j))-datum+taper*(sand*(1-shadow)+slip*shadow+lip+.071*std::sin(194*a+122*b));
+   rest[index(i,j)]=sample(x(i),y(j))-datum+taper*(sand*(1-shadow)+slip*shadow+lip+.061*Erg::noise(13.71*a,16.9*b));
   }
   h=rest;pack.assign(count,0);
   for(int n=0;n<12;n++)relax(1,nx-2,1,ny-2,n&1);

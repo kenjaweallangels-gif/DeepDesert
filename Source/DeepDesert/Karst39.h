@@ -7,7 +7,8 @@
 namespace Karst39 {
 // Centimetres local to the underground datum. Signed distance to the
 // union of weathered galleries sets the opening, sediment and clearance.
-constexpr int nx=605,ny=385,step=25;
+constexpr int nx=1209,ny=769;
+constexpr double step=12.5;
 constexpr double west=-1300.,south=-4800.;
 struct Segment{double x,y,u,v,r,s;};
 constexpr Segment passages[]={
@@ -56,9 +57,19 @@ struct System{
   double floor=rock-abyss+shaft*(45.*seam+97.*b);
   double roof=grade+268+267*std::sqrt(std::max(0.,room)/302.)+room*.44+106*b+42*grit+66*seam;
   roof+=1260.*ease(542.,1500.,room)+315*ease(-.25,.84,a);
+  // Scallops open along joints in the roof. Their registered depth is
+  // shared with the torch, headroom and foot clearance queries.
+  double strike=.762*x-.648*y,across=.648*x+.762*y;
+  double seamDepth=std::abs(noise(.0071*strike,.00172*across)+.093*grit);
+  double opening=1.-ease(.015,.205,seamDepth);
+  double flute=noise(.019*strike+.44*seam,.007*across+.53*a);
+  double tooth=ease(-.31,.84,flute);
+  roof+=ease(53.,213.,room)*(86.*opening+21.*flute-25.*tooth*(1.-opening));
+  floor+=ease(83.,192.,room)*ease(32.,130.,pit)*(2.25*flute+.72*noise(.045*x,.039*y));
   double join=grade+255.+48*b+38*seam;
   floor=join+(floor-join)*ease(0.,106.,room);
   roof=join+(roof-join)*ease(0.,123.,room);
+  roof=std::max(roof,floor);
   return {float(floor),float(roof),float(room),float(pit)};
  }
  void build(){

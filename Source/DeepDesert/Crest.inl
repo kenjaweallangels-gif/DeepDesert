@@ -31,7 +31,7 @@ void ABasinPilot::DrawBrink(bool first,int x,int y){
   int tile=i/sx*((ny-1)/sy)+j/sy;
   if(first){
    RidgeMesh->CreateMeshSection(tile,verts,tri,norm,{},shade,{},false);
-   RidgeMesh->SetMaterial(tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M39_Quartz21.M39_Quartz21")));
+   RidgeMesh->SetMaterial(tile,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/M42_Quartz21.M42_Quartz21")));
   }else RidgeMesh->UpdateMeshSection(tile,verts,norm,{},shade,{});
  }
 }
