@@ -2,6 +2,20 @@
 
 Проверки в Unreal Engine 5. Камера проходит заданный маршрут. Время подготовки указано по Москве. MP4 · 720p · 30 кадров/с · без звука.
 
+## Проход между скалами
+
+30.12 · 09:00 МСК · v42b · маршрут 20
+
+Врезанные швы на стенах прохода и окатанные кромки обломков.
+
+Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
+
+[**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-090000-v42b-20-Passage-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still3.jpg)
+
+[![Проход между скалами, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still1.jpg)
+
+[![Проход между скалами, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-090000-v42b-20-Passage-sun0/still2.jpg)
+
 ## Бархан
 
 30.12 · 08:30 МСК · v42b · маршрут 02
@@ -11,10 +25,6 @@
 Слева и в первом кадре — v40b. Справа и во втором кадре — v42b. Камера проходит тот же маршрут.
 
 [**Смотреть видео · 42 с**](https://cdn.jsdelivr.net/gh/kenjaweallangels-gif/DeepDesert@playtest-media/20261230-083000-v42b-02-Crescent-sun0/scene.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/scene.mp4) · [До](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still1.jpg) · [После](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still2.jpg) · [Ещё кадр](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still3.jpg)
-
-[![Бархан, кадр 1](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still1.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still1.jpg)
-
-[![Бархан, кадр 2](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still2.jpg)](https://raw.githubusercontent.com/kenjaweallangels-gif/DeepDesert/playtest-media/20261230-083000-v42b-02-Crescent-sun0/still2.jpg)
 
 ## Западная стена · высокое солнце
 
