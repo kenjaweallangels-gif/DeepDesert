@@ -11,6 +11,18 @@
 
 [Запуск на ноутбуке под Linux и работа с исходниками](Tools/Release/NOTEBOOK.md) · [Галерея записей из игры](https://github.com/kenjaweallangels-gif/DeepDesert/blob/playtest-media/README.md)
 
+### Сравнение в игре
+
+Камеры, часы и таблица рассеянного освещения совпадают. На двух снимках из пещер высота камеры отсчитывается от изменившегося пола. Щелчок открывает кадр в полном размере.
+
+| 40b | 42a |
+| --- | --- |
+| [![Песчаник](Shots/Wall-ref-42.jpg)](Shots/Wall-ref-42.jpg) | [![Песчаник](Shots/Wall-live-42.jpg)](Shots/Wall-live-42.jpg) |
+| [![Закат](Shots/Dune-ref-42.jpg)](Shots/Dune-ref-42.jpg) | [![Закат](Shots/Dune-live-42.jpg)](Shots/Dune-live-42.jpg) |
+| [![Плато](Shots/Cliff-ref-42.jpg)](Shots/Cliff-ref-42.jpg) | [![Плато](Shots/Cliff-live-42.jpg)](Shots/Cliff-live-42.jpg) |
+| [![Пещера](Shots/Gallery-ref-42.jpg)](Shots/Gallery-ref-42.jpg) | [![Пещера](Shots/Gallery-live-42.jpg)](Shots/Gallery-live-42.jpg) |
+| [![Кромка провала](Shots/Abyss-ref-42.jpg)](Shots/Abyss-ref-42.jpg) | [![Кромка провала](Shots/Abyss-live-42.jpg)](Shots/Abyss-live-42.jpg) |
+
 ## Архив · 40b
 
 ![Солнце над восточными скалами](Shots/East40.jpg)
